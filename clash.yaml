@@ -1371,12 +1371,6 @@ proxies:
   server: 202.155.99.119
   port: 62000
   username: Z2ViSFRMRjY6QVBKN1JtWTk
-- name: 🇯🇵日本 02
-  type: hysteria2
-  server: hy2.kipfel.dev
-  port: 0
-  password: f4d39393-f6ab-473b-83fe-fe7bd3cbc5d7
-  sni: hy2.kipfel.dev
 - name: 🇮🇩印度尼西亚 02
   type: socks5
   server: 202.155.99.222
@@ -1540,7 +1534,7 @@ proxies:
     path: /
     headers:
       Host: d1m31xp31bswc2.cloudfront.net
-- name: '🇯🇵日本 02 #2'
+- name: 🇯🇵日本 02
   type: vless
   server: jp001.monohotel.world
   port: 35214
@@ -6548,6 +6542,19 @@ proxies:
   servername: thuk.huaweiyouxuan.com
   flow: xtls-rprx-vision
   client-fingerprint: chrome
+- name: 🇸🇬SG新加坡丨yoyapai com
+  type: vless
+  server: 103.25.202.102
+  port: 443
+  uuid: a853e120-3570-462b-aec1-e8f3d4f92d24
+  network: ws
+  tls: true
+  servername: asia.csmaster.site
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: asia.csmaster.site
 proxy-groups:
 - name: 节点选择
   type: select
@@ -6667,7 +6674,6 @@ proxy-groups:
   - 🇺🇸美国 03
   - 🇮🇱以色列 01
   - 🇮🇩印度尼西亚 01
-  - 🇯🇵日本 02
   - 🇮🇩印度尼西亚 02
   - 🇰🇷韩国 04
   - '🇭🇰香港 02 #2'
@@ -6686,7 +6692,7 @@ proxy-groups:
   - 🇺🇸美国 13
   - '🇹🇭泰国 01 #2'
   - '🇫🇷法国 01 #2'
-  - '🇯🇵日本 02 #2'
+  - 🇯🇵日本 02
   - '🇬🇧英国 02 #2'
   - '🇸🇬新加坡 02 #2'
   - '🇸🇬新加坡 01 #2'
@@ -7154,6 +7160,7 @@ proxy-groups:
   - 🇹🇼TW臺灣丨yoyapai com
   - 🇰🇷KR韩國丨yoyapai com
   - '🇭🇰HK香港丨yoyapai com #6'
+  - 🇸🇬SG新加坡丨yoyapai com
 - name: 自动选择
   type: url-test
   proxies:
@@ -7270,7 +7277,6 @@ proxy-groups:
   - 🇺🇸美国 03
   - 🇮🇱以色列 01
   - 🇮🇩印度尼西亚 01
-  - 🇯🇵日本 02
   - 🇮🇩印度尼西亚 02
   - 🇰🇷韩国 04
   - '🇭🇰香港 02 #2'
@@ -7289,7 +7295,7 @@ proxy-groups:
   - 🇺🇸美国 13
   - '🇹🇭泰国 01 #2'
   - '🇫🇷法国 01 #2'
-  - '🇯🇵日本 02 #2'
+  - 🇯🇵日本 02
   - '🇬🇧英国 02 #2'
   - '🇸🇬新加坡 02 #2'
   - '🇸🇬新加坡 01 #2'
@@ -7757,6 +7763,7 @@ proxy-groups:
   - 🇹🇼TW臺灣丨yoyapai com
   - 🇰🇷KR韩國丨yoyapai com
   - '🇭🇰HK香港丨yoyapai com #6'
+  - 🇸🇬SG新加坡丨yoyapai com
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:
