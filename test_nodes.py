@@ -6,7 +6,7 @@ Runs in GitHub Actions (full internet egress). The local VM cannot reach
 node servers, so testing must happen here.
 
 Keep rules:
-- delay test success and < 3000ms  -> keep (sorted by delay)
+- delay test success and < 3000ms  -> keep best 150 by delay (pool is ~600)
 - wireguard / anytls               -> keep untested
 - proxy mihomo cannot load         -> keep untested
 - everything else                  -> drop
@@ -112,11 +112,14 @@ def main():
     delays, unsupported = delay_test(testable)
     passed = [p for p in testable if p["name"] in delays]
     passed.sort(key=lambda p: delays[p["name"]])
+    passed_all = len(passed)
+    passed = passed[:150]  # keep only the fastest 150 of the ~600 pool
     kept_untested = untested + [p for p in testable if p["name"] in unsupported]
     kept = passed + kept_untested
 
     summary = {"before": len(proxies), "tested": len(testable),
-               "passed": len(passed), "untested_kept": len(kept_untested),
+               "passed_all": passed_all, "passed": len(passed),
+               "untested_kept": len(kept_untested),
                "kept": len(kept)}
     if len(passed) == 0 and len(testable) >= 50:
         print(json.dumps({**summary, "error": "all_failed_env_blocked"}))
