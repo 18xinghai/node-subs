@@ -11,7 +11,8 @@ Keep rules:
   2026-12-24; check-host has no CN nodes) -> keep best 150 by CN tcp ms.
   US delay alone kept many nodes unreachable from China (user filtered
   140+ of 186), so CN reachability is the deciding filter.
-- wireguard / anytls               -> keep untested
+- anytls                           -> CN TCP check only
+- wireguard                        -> drop (UDP, untestable, user asked to remove 2026-12-24)
 - proxy mihomo cannot load         -> keep untested
 - everything else                  -> drop
 Guards: if kept < 20, or if every tested node fails (environment problem),
@@ -23,7 +24,8 @@ import subprocess, sys, tempfile, time, urllib.parse, urllib.request
 import yaml
 
 BASE = pathlib.Path(__file__).parent
-UNTESTED_TYPES = {"wireguard", "anytls"}
+UNTESTED_TYPES = {"anytls"}
+DROP_TYPES = {"wireguard"}
 TEST_URL = "http://www.gstatic.com/generate_204"
 
 
@@ -170,7 +172,7 @@ def cn_tcp_ms(proxies, limit_each=1):
 
 def main():
     clash = yaml.safe_load((BASE / "clash.yaml").read_text())
-    proxies = clash.get("proxies") or []
+    proxies = [p for p in (clash.get("proxies") or []) if p.get("type") not in DROP_TYPES]
     testable = [p for p in proxies if p.get("type") not in UNTESTED_TYPES]
     untested = [p for p in proxies if p.get("type") in UNTESTED_TYPES]
 
@@ -180,7 +182,7 @@ def main():
     passed_all = len(passed)
     # China-side filter: US delay-passed nodes are often unreachable from
     # China. Cap candidates at 220 (Globalping unauthenticated limit).
-    # anytls is TCP too, so CN-check it as well; wireguard (UDP) cannot.
+    # anytls is TCP too, so CN-check it as well.
     anytls = [p for p in untested if p.get("type") == "anytls"]
     candidates = passed[:220] + anytls
     cn = cn_tcp_ms(candidates) if candidates else {}
