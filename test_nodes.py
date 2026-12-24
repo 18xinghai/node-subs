@@ -84,9 +84,9 @@ def delay_test(proxies):
             if present is not None and name not in present:
                 return name, None, "unsupported"
             path = (f"/proxies/{urllib.parse.quote(name, safe='')}"
-                    f"/delay?url={qurl}&timeout=5000")
+                    f"/delay?url={qurl}&timeout=3000")
             try:
-                d = api(path, timeout=8).get("delay")
+                d = api(path, timeout=5).get("delay")
                 if isinstance(d, int) and 0 < d < 3000:
                     return name, d, None
                 return name, None, "slow"
@@ -94,7 +94,7 @@ def delay_test(proxies):
                 return name, None, "fail"
 
         delays, unsupported = {}, set()
-        with concurrent.futures.ThreadPoolExecutor(30) as ex:
+        with concurrent.futures.ThreadPoolExecutor(60) as ex:
             for name, d, err in ex.map(delay, proxies):
                 if d is not None:
                     delays[name] = d
@@ -157,16 +157,24 @@ def cn_tcp_ms(proxies, limit_each=1):
             time.sleep(3)
         return name, None
 
-    out = {}
-    # submit in batches to respect rate limits; measurements run ~15s
-    for i in range(0, len(proxies), 25):
-        batch = proxies[i:i + 25]
+    # Batches of 25, 4 batches in parallel (was serial ~10 batches x 15s).
+    # Same total probe count, so the ~250/hour unauthenticated limit is
+    # unchanged; only the wall-clock shrinks.
+    def run_batch(batch):
         with concurrent.futures.ThreadPoolExecutor(10) as ex:
             submitted = list(ex.map(submit, batch))
+        got = {}
         with concurrent.futures.ThreadPoolExecutor(25) as ex:
             for name, ms in ex.map(fetch, submitted):
                 if ms is not None:
-                    out[name] = ms
+                    got[name] = ms
+        return got
+
+    batches = [proxies[i:i + 25] for i in range(0, len(proxies), 25)]
+    out = {}
+    with concurrent.futures.ThreadPoolExecutor(4) as ex:
+        for got in ex.map(run_batch, batches):
+            out.update(got)
     return out
 
 
