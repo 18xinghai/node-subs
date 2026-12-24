@@ -1,0 +1,59 @@
+name: test-nodes
+
+on:
+  push:
+    branches: [main]
+    paths: [clash.yaml, v2.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: test-nodes
+  cancel-in-progress: false
+
+jobs:
+  test:
+    # Don't re-trigger on this workflow's own commit ([skip test] marker),
+    # otherwise push -> test -> commit -> push would loop forever.
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip test]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download mihomo
+        run: |
+          url=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+            | grep -o '"browser_download_url": "[^"]*mihomo-linux-amd64-compatible-v[^"]*\.gz"' \
+            | head -1 | cut -d'"' -f4)
+          echo "mihomo: $url"
+          curl -sL "$url" | gunzip > mihomo
+          chmod +x mihomo
+          ./mihomo -v
+
+      - name: Install PyYAML
+        run: pip install --quiet pyyaml
+
+      - name: Delay-test nodes and filter
+        run: python3 test_nodes.py
+
+      - name: Commit filtered nodes
+        run: |
+          if git diff --quiet -- clash.yaml v2.txt; then
+            echo "no change after filtering"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clash.yaml v2.txt
+          git commit -m "filter dead nodes by delay test [skip test]"
+          git push
+
+      - name: Purge jsDelivr cache
+        run: |
+          curl -s https://purge.jsdelivr.net/gh/${{ github.repository }}@main/clash.yaml
+          echo
+          curl -s https://purge.jsdelivr.net/gh/${{ github.repository }}@main/v2.txt
+          echo
