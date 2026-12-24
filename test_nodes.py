@@ -6,7 +6,11 @@ Runs in GitHub Actions (full internet egress). The local VM cannot reach
 node servers, so testing must happen here.
 
 Keep rules:
-- delay test success and < 3000ms  -> keep best 150 by delay (pool is ~600)
+- delay test success and < 3000ms, then China-side TCP check via
+  Globalping CN probes (itdog.cn POST is 405 from non-CN IPs, verified
+  2026-12-24; check-host has no CN nodes) -> keep best 150 by CN tcp ms.
+  US delay alone kept many nodes unreachable from China (user filtered
+  140+ of 186), so CN reachability is the deciding filter.
 - wireguard / anytls               -> keep untested
 - proxy mihomo cannot load         -> keep untested
 - everything else                  -> drop
@@ -103,6 +107,67 @@ def delay_test(proxies):
             proc.kill()
 
 
+GP_API = "https://api.globalping.io/v1/measurements"
+
+def cn_tcp_ms(proxies, limit_each=1):
+    """China-side TCP reachability via Globalping CN probes.
+
+    HTTP measurement to server:port; timings.tcp is set only if the TCP
+    handshake completed from China (blocked IPs time out with tcp=None).
+    Returns {name: tcp_ms}. Unauthenticated rate limit ~250 probes/hour,
+    so callers cap the candidate count and use 1 probe per node.
+    """
+    def submit(p):
+        body = {"type": "http", "target": str(p["server"]),
+                "locations": [{"country": "CN"}], "limit": limit_each,
+                "measurementOptions": {"port": int(p["port"]),
+                                       "protocol": "HTTP",
+                                       "request": {"path": "/"}}}
+        req = urllib.request.Request(
+            GP_API, data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json",
+                     "User-Agent": "node-subs-test"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return p["name"], json.loads(r.read()).get("id")
+        except Exception:
+            return p["name"], None
+
+    def fetch(item):
+        name, mid = item
+        if not mid:
+            return name, None
+        deadline = time.time() + 90
+        while time.time() < deadline:
+            try:
+                req = urllib.request.Request(
+                    f"{GP_API}/{mid}",
+                    headers={"User-Agent": "node-subs-test"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    m = json.loads(r.read())
+            except Exception:
+                time.sleep(3); continue
+            if m.get("status") == "finished":
+                ms = [res["result"].get("timings", {}).get("tcp")
+                      for res in m.get("results", [])]
+                ms = [x for x in ms if isinstance(x, (int, float))]
+                return name, (min(ms) if ms else None)
+            time.sleep(3)
+        return name, None
+
+    out = {}
+    # submit in batches to respect rate limits; measurements run ~15s
+    for i in range(0, len(proxies), 25):
+        batch = proxies[i:i + 25]
+        with concurrent.futures.ThreadPoolExecutor(10) as ex:
+            submitted = list(ex.map(submit, batch))
+        with concurrent.futures.ThreadPoolExecutor(25) as ex:
+            for name, ms in ex.map(fetch, submitted):
+                if ms is not None:
+                    out[name] = ms
+    return out
+
+
 def main():
     clash = yaml.safe_load((BASE / "clash.yaml").read_text())
     proxies = clash.get("proxies") or []
@@ -113,12 +178,28 @@ def main():
     passed = [p for p in testable if p["name"] in delays]
     passed.sort(key=lambda p: delays[p["name"]])
     passed_all = len(passed)
-    passed = passed[:150]  # keep only the fastest 150 of the ~600 pool
-    kept_untested = untested + [p for p in testable if p["name"] in unsupported]
+    # China-side filter: US delay-passed nodes are often unreachable from
+    # China. Cap candidates at 220 (Globalping unauthenticated limit).
+    # anytls is TCP too, so CN-check it as well; wireguard (UDP) cannot.
+    anytls = [p for p in untested if p.get("type") == "anytls"]
+    candidates = passed[:220] + anytls
+    cn = cn_tcp_ms(candidates) if candidates else {}
+    cn_ok = [p for p in candidates if p["name"] in cn]
+    if len(cn_ok) >= 20:
+        cn_ok.sort(key=lambda p: cn[p["name"]])
+        passed = cn_ok[:150]
+        kept_untested = [p for p in untested if p.get("type") != "anytls"] \
+            + [p for p in testable if p["name"] in unsupported]
+    else:
+        # Globalping unavailable/rate-limited: fall back to delay ranking
+        passed = passed[:150]
+        kept_untested = untested \
+            + [p for p in testable if p["name"] in unsupported]
     kept = passed + kept_untested
 
     summary = {"before": len(proxies), "tested": len(testable),
-               "passed_all": passed_all, "passed": len(passed),
+               "passed_all": passed_all, "cn_candidates": len(candidates),
+               "cn_reachable": len(cn_ok), "passed": len(passed),
                "untested_kept": len(kept_untested),
                "kept": len(kept)}
     if len(passed) == 0 and len(testable) >= 50:
