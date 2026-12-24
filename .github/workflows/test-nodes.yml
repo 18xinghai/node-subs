@@ -11,7 +11,8 @@ permissions:
 
 concurrency:
   group: test-nodes
-  cancel-in-progress: false
+  # clash/v2 land as two commits; only the newest run should test
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -22,14 +23,21 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Download mihomo
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          url=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
-            | grep -o '"browser_download_url": "[^"]*mihomo-linux-amd64-compatible-v[^"]*\.gz"' \
-            | head -1 | cut -d'"' -f4)
-          echo "mihomo: $url"
-          curl -sL "$url" | gunzip > mihomo
+          for i in 1 2 3; do
+            url=$(curl -s -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+              | grep -o '"browser_download_url": "[^"]*mihomo-linux-amd64-compatible-v[^"]*\.gz"' \
+              | head -1 | cut -d'"' -f4)
+            echo "mihomo: $url"
+            if [ -n "$url" ] && curl -sfL "$url" | gunzip > mihomo; then break; fi
+            sleep 10
+          done
           chmod +x mihomo
           ./mihomo -v
 
@@ -49,7 +57,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clash.yaml v2.txt
           git commit -m "filter dead nodes by delay test [skip test]"
-          git push
+          # clash/v2 are pushed as two commits, so main may have moved
+          git pull --rebase origin main || git rebase --abort
+          git push || { git pull --rebase origin main; git push; }
 
       - name: Purge jsDelivr cache
         run: |
