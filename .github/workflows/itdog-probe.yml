@@ -1,0 +1,13 @@
+name: itdog-probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe itdog
+        run: |
+          pip install -q requests websockets pyyaml
+          curl -s -o /dev/null -w 'GET batch_ping %{http_code}\n' https://www.itdog.cn/batch_ping/
+          curl -s -o /dev/null -w 'POST batch_ping %{http_code}\n' -X POST -A "Mozilla/5.0" --data "host=1.1.1.1&node_id=1274" https://www.itdog.cn/batch_ping/
+          python3 itdog_probe.py || true
