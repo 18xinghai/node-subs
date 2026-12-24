@@ -3,88 +3,16 @@ allow-lan: false
 mode: rule
 log-level: info
 proxies:
-- name: '🇺🇸美国 14 #2'
-  type: vless
-  server: cloudflare-ip.mofashi.ltd
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 10
-  type: vless
-  server: cu.877774.xyz
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇳🇱荷兰 02
-  type: vless
-  server: 188.164.248.143
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 30
-  type: vless
-  server: www.hltv.org
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 10
-  type: vless
-  server: cloudflare.182682.xyz
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 63
-  type: vless
-  server: 172.64.152.138
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
 - name: 🇺🇸美国 07
   type: anytls
   server: usany01.anynew.world
   port: 31125
+  password: d14d034b-7f14-4050-84a5-6781e0852f50
+  sni: meta01.driftmara.com
+- name: 🇺🇸美国 06
+  type: anytls
+  server: usany01.anynew.world
+  port: 31126
   password: d14d034b-7f14-4050-84a5-6781e0852f50
   sni: meta01.driftmara.com
 - name: TW台湾 米贝
@@ -93,167 +21,27 @@ proxies:
   port: 443
   password: 0324fbc29561
   sni: px.ads.linkedin.com
-- name: 🇺🇸美国 06
+- name: DE德国 米贝
   type: anytls
-  server: usany01.anynew.world
-  port: 31126
-  password: d14d034b-7f14-4050-84a5-6781e0852f50
-  sni: meta01.driftmara.com
-- name: 🇺🇸美国 98
-  type: vless
-  server: 104.18.94.107
+  server: a54ge.df6h451rh.xin
   port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇨🇦加拿大 10 #2'
-  type: vless
-  server: 162.159.153.144
+  password: 0324fbc29561
+  sni: docs.microsoft.com
+- name: 🇩🇪DE 5 868KB s
+  type: ss
+  server: 18.193.83.52
   port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇩🇪DE 9 1 9MB s
-  type: vmess
-  server: 57.131.151.126
-  port: 4443
-  uuid: 34542a7b-a4a1-424b-a201-f1a442ebb903
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-- name: 🇨🇦加拿大 04
-  type: vless
-  server: 162.159.237.72
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+- name: 🇩🇪 德国 DEU
+  type: ss
+  server: 3.251.96.193
   port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 12
+  cipher: 2022-blake3-chacha20-poly1305
+  password: n8rZ0rlTspRbKPFxPaLJ3om6ZlQGoUT2GPXNT9j1AiA=
+- name: 🇺🇸美国 38
   type: vless
-  server: www.garmin.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 43
-  type: vless
-  server: 104.16.117.219
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 58
-  type: vless
-  server: 104.19.149.171
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 02
-  type: vless
-  server: 104.17.145.145
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇺🇸美国 12 #3'
-  type: vless
-  server: cf.0sm.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 08
-  type: vless
-  server: 104.17.149.31
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 97
-  type: vless
-  server: 104.17.189.171
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇨🇦加拿大 12 #2'
-  type: vless
-  server: 162.159.152.53
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 71
-  type: vless
-  server: 172.66.0.172
+  server: 104.17.157.168
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   network: ws
@@ -270,524 +58,6 @@ proxies:
   port: 443
   cipher: 2022-blake3-chacha20-poly1305
   password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-- name: 🇫🇷法国 04
-  type: anytls
-  server: ip5.934618.xyz
-  port: 45550
-  password: dongtaiwang.com
-  sni: ip5.934618.xyz
-- name: 🇺🇸美国 42
-  type: vless
-  server: 104.17.139.125
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇰🇷韩国 02 #2'
-  type: vless
-  server: quasarzone.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 38
-  type: vless
-  server: 104.17.157.168
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇨🇦加拿大 02 #2'
-  type: vless
-  server: cdn.jsdelivr.net
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇭🇰香港 02 #2'
-  type: anytls
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  sni: images.ctfassets.net
-- name: 🇺🇸美国 56
-  type: vless
-  server: 104.19.34.37
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 45
-  type: vless
-  server: 104.17.135.4
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 11
-  type: vless
-  server: ct.090227.xyz
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇰🇷韩国 01
-  type: vless
-  server: 104.16.20.118
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 72
-  type: vless
-  server: 172.66.0.118
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇩🇪德国 04 #2'
-  type: vless
-  server: c2a3fcg.de27.hopnode.icu
-  port: 443
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  network: grpc
-  tls: true
-  servername: c2a3fcg.de27.hopnode.icu
-  reality-opts:
-    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
-    short-id: 54a479e84023e8c0
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: 7b9452553f64
-- name: 🇺🇸美国 88
-  type: vless
-  server: 172.67.67.89
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 99
-  type: vless
-  server: 104.18.99.69
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 24
-  type: vless
-  server: blog.cloudflare.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇺🇸美国 05 #2'
-  type: vless
-  server: cmcc.090227.xyz
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 06
-  type: vless
-  server: www.price.com.hk
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 08
-  type: ss
-  server: 38.68.134.232
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇺🇸美国 65
-  type: vless
-  server: 172.64.145.58
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 09
-  type: vless
-  server: www.fiverr.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 57
-  type: vless
-  server: 104.17.187.57
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 27
-  type: vless
-  server: www.digitalocean.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 101
-  type: vless
-  server: 104.17.72.165
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 94
-  type: vless
-  server: 104.18.93.7
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇦🇹奥地利
-  type: vmess
-  server: 82.110.60.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇷🇺俄罗斯直连 11
-  type: vless
-  server: cdn.dobrotogether.fun
-  port: 443
-  uuid: 00000000-0000-0001-0000-000000000000
-  network: ws
-  tls: true
-  servername: cdn.dobrotogether.fun
-  client-fingerprint: chrome
-  ws-opts:
-    path: /session-ws
-    headers:
-      Host: cdn.dobrotogether.fun
-- name: 🇺🇸美国 82
-  type: vless
-  server: 104.25.240.209
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇺🇸美国 06 #2'
-  type: vless
-  server: cu.090227.xyz
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 84
-  type: vless
-  server: 104.25.251.142
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 20
-  type: vless
-  server: www.wto.org
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇩🇪DE 5 868KB s
-  type: ss
-  server: 18.193.83.52
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-- name: 🇺🇸美国 87
-  type: vless
-  server: 172.67.74.177
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇺🇸美国 02 #2'
-  type: anytls
-  server: us010.fjolskylduoryggisverndar.com
-  port: 443
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-- name: 🇪🇸西班牙
-  type: vmess
-  server: 151.247.78.35
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇨🇦加拿大 01
-  type: vless
-  server: 104.19.151.219
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 81
-  type: vless
-  server: 104.21.83.94
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇷🇺俄罗斯直连 13
-  type: vless
-  server: 138.16.185.27
-  port: 443
-  uuid: Fluffy_VPN-31IiMnqX
-  network: tcp
-  tls: true
-  servername: ya.ru
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 879p0H6n4rszvZ0O_TAJ-I5qH24a2Wkm03wYIF_jqiI
-    short-id: ''
-  client-fingerprint: chrome
-- name: 🇨🇦加拿大 07
-  type: vless
-  server: 104.18.40.199
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 40
-  type: vless
-  server: 172.66.214.132
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 03
-  type: vless
-  server: 172.64.151.178
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 05
-  type: vless
-  server: 188.164.248.18
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 21
-  type: vless
-  server: 173.245.49.24
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇱🇹 立陶宛 LTU #2'
-  type: vless
-  server: 84.32.215.27
-  port: 443
-  uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
-  network: tcp
-  tls: true
-  servername: lt.bvps.cloud
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: U7HBZ8z_lEujP46JoRz5YmA_iKLd4Gx3TP3nG5LV7VQ
-    short-id: 8cb4b6e9719e
-  client-fingerprint: firefox
 - name: 🇨🇦加拿大 13
   type: vless
   server: 162.159.152.81
@@ -801,22 +71,9 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: '🇺🇸美国 01 #4'
-  type: vless
-  server: xx.jimobenpao.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇮🇩印度尼西亚 01 #2'
+- name: 🇧🇪比利时 01
   type: vmess
-  server: 87.229.48.15
+  server: 82.152.192.231
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -824,19 +81,9 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸美国 02
-  type: vmess
-  server: 185.215.132.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸美国 100
+- name: 🇨🇦加拿大 02
   type: vless
-  server: 104.18.125.141
+  server: 104.17.145.145
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   network: ws
@@ -847,22 +94,15 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 🇨🇦加拿大 14
+- name: 🇫🇷法国 04
+  type: anytls
+  server: ip5.934618.xyz
+  port: 45550
+  password: dongtaiwang.com
+  sni: ip5.934618.xyz
+- name: 🇺🇸美国 88
   type: vless
-  server: 162.159.153.209
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 80
-  type: vless
-  server: 104.21.89.251
+  server: 172.67.67.89
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   network: ws
@@ -886,9 +126,9 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 🇺🇸美国 83
+- name: '🇺🇸美国 12 #3'
   type: vless
-  server: 104.25.244.43
+  server: cf.0sm.com
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   network: ws
@@ -899,158 +139,54 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 'DE德国 米贝 #2'
+- name: 🇨🇦加拿大 05
   type: vless
-  server: 157.22.192.234
+  server: 188.164.248.18
   port: 443
-  uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
-  network: tcp
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
   tls: true
-  servername: www.lamoda.ru
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
-    short-id: 14b06766e0c1d3b2
-  client-fingerprint: firefox
-- name: 🇩🇪DE 10 2 4MB s
-  type: vless
-  server: 95.177.109.35
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
+  servername: xx.jimobenpao.com
   client-fingerprint: chrome
-- name: '🇺🇸美国 02 #3'
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇨🇦加拿大 02 #2'
+  type: vless
+  server: cdn.jsdelivr.net
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇰🇷韩国 01
+  type: vless
+  server: 104.16.20.118
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇫🇮FI 1 2 4MB s
   type: ss
-  server: 172.111.38.232
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '🇩🇪 德国 DEU #3'
-  type: ss
-  server: 34.241.244.177
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: ids8OqmKieWf4/K+wufhH7vs32vcCkKMzZfTm6z0KYs=
-- name: '🇺🇸美国 01 #2'
-  type: vmess
-  server: 185.230.230.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: 'DE德国 米贝 #3'
+  server: 13.140.198.99
+  port: 7341
+  cipher: chacha20-ietf-poly1305
+  password: xncV7u7I9d4RH22tGv_cisjitXez8003
+- name: 🇺🇸美国 56
   type: vless
-  server: 91.132.190.191
-  port: 443
-  uuid: 86fc90d5-67de-46cb-b1b9-c98067c80df9
-  network: tcp
-  tls: true
-  servername: www.wildberries.ru
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: vWMmS5PpMYt2jF5Y8b2pABi0tkCUvN5SaHMOi8uMHjs
-    short-id: 793396d68d218397
-  client-fingerprint: firefox
-- name: '🇺🇸美国 10 #2'
-  type: vmess
-  server: 68.67.199.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇹🇭泰国 03
-  type: vless
-  server: 170.62.194.104
-  port: 443
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  network: tcp
-  tls: true
-  servername: anytype.io
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  client-fingerprint: chrome
-- name: ❓Other 1 1 1MB s
-  type: vless
-  server: 45.8.147.155
-  port: 443
-  uuid: ea773469-7fe9-42fb-9373-a4587bcd29ed
-  network: tcp
-  tls: true
-  servername: www.asus.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: jcB3MqFtGVXmofVa9--aw6gXowR-GkyBUlynqLlBbQA
-    short-id: 66b0cc1f14a27ff9
-  client-fingerprint: firefox
-- name: 🇵🇱波兰直连
-  type: vless
-  server: 212.2.34.190
-  port: 443
-  uuid: 5e080dc4-90ba-4cf1-b87b-cb6c1618c441
-  network: tcp
-  tls: true
-  servername: 3f5607t.nl16.dunmore.icu
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: OjLew3k2i-OMQApqO51ESZywLjXGpYr2CVEy7TE0mWk
-    short-id: 9efb5271d6c5a1c1
-  client-fingerprint: firefox
-- name: '🇺🇸美国 01 #5'
-  type: ss
-  server: 188.208.48.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: '🇩🇪德国 03 #2'
-  type: vmess
-  server: 185.176.204.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: '🇺🇸 美国 USA #7'
-  type: vless
-  server: aws16-beee.ir-learn.com
-  port: 443
-  uuid: fd609c20-40c8-4ac8-a294-28f8a40bc6ad
-  network: ws
-  tls: true
-  servername: aws16-beee.ir-learn.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=j5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve
-    headers:
-      Host: aws16-beee.ir-learn.com
-- name: '🇺🇸美国 05 #3'
-  type: vmess
-  server: 188.208.48.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸美国 50
-  type: vless
-  server: 104.18.37.154
+  server: 104.19.34.37
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   network: ws
@@ -1061,103 +197,9 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 🇳🇱荷兰直连 19
-  type: vmess
-  server: 217.217.212.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇹🇭泰国 02
+- name: '🇺🇸美国 05 #2'
   type: vless
-  server: 170.62.194.103
-  port: 443
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  network: tcp
-  tls: true
-  servername: anytype.io
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  client-fingerprint: chrome
-- name: 🇺🇸美国 64
-  type: vless
-  server: 104.18.37.57
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇺🇸美国 78
-  type: vless
-  server: 104.25.245.106
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇩🇪德国 10
-  type: vless
-  server: 151.242.31.25
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-- name: '🇰🇷韩国 03 #2'
-  type: vless
-  server: www.musinsa.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇬🇧英国 01
-  type: anytls
-  server: gb011.fjolskylduoryggisverndar.com
-  port: 443
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  sni: gb011.fjolskylduoryggisverndar.com
-- name: '🇺🇸美国 04 #2'
-  type: vless
-  server: 188.208.49.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  servername: cloudflare.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-- name: 🇺🇸美国 61
-  type: vless
-  server: 104.18.46.158
+  server: cmcc.090227.xyz
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   network: ws
@@ -1181,6 +223,271 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
+- name: 🇺🇸美国 98
+  type: vless
+  server: 104.18.94.107
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 78
+  type: vless
+  server: 104.25.245.106
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 61
+  type: vless
+  server: 104.18.46.158
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇷🇺俄罗斯直连 11
+  type: vless
+  server: cdn.dobrotogether.fun
+  port: 443
+  uuid: 00000000-0000-0001-0000-000000000000
+  network: ws
+  tls: true
+  servername: cdn.dobrotogether.fun
+  client-fingerprint: chrome
+  ws-opts:
+    path: /session-ws
+    headers:
+      Host: cdn.dobrotogether.fun
+- name: 🇺🇸美国 57
+  type: vless
+  server: 104.17.187.57
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇺🇸美国 01 #4'
+  type: vless
+  server: xx.jimobenpao.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 01
+  type: vless
+  server: 104.19.151.219
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇺🇸美国 14 #2'
+  type: vless
+  server: cloudflare-ip.mofashi.ltd
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 10
+  type: vless
+  server: cloudflare.182682.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 42
+  type: vless
+  server: 104.17.139.125
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 100
+  type: vless
+  server: 104.18.125.141
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 06
+  type: vless
+  server: www.price.com.hk
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 101
+  type: vless
+  server: 104.17.72.165
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇺🇸美国 02 #2'
+  type: anytls
+  server: us010.fjolskylduoryggisverndar.com
+  port: 443
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+- name: 🇳🇱荷兰 02
+  type: vless
+  server: 188.164.248.143
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇱🇹 立陶宛 LTU #2'
+  type: vless
+  server: 84.32.215.27
+  port: 443
+  uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
+  network: tcp
+  tls: true
+  servername: lt.bvps.cloud
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: U7HBZ8z_lEujP46JoRz5YmA_iKLd4Gx3TP3nG5LV7VQ
+    short-id: 8cb4b6e9719e
+  client-fingerprint: firefox
+- name: '🇺🇸美国 09 #2'
+  type: vless
+  server: cmcc.877774.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 81
+  type: vless
+  server: 104.21.83.94
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 43
+  type: vless
+  server: 104.16.117.219
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇰🇷韩国 02 #2'
+  type: vless
+  server: quasarzone.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 04
+  type: vless
+  server: 162.159.237.72
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
 - name: 🇺🇸美国 03
   type: vless
   server: 212.2.39.52
@@ -1193,6 +500,162 @@ proxies:
     public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
     short-id: 3c32e1d148f1b29c
   client-fingerprint: chrome
+- name: 🇺🇸美国 46
+  type: vless
+  server: 104.17.136.107
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇩🇪DE 10 2 4MB s
+  type: vless
+  server: 95.177.109.35
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+- name: 🇺🇸美国 41
+  type: vless
+  server: 104.17.31.117
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 21
+  type: vless
+  server: 173.245.49.24
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 09
+  type: vless
+  server: www.fiverr.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 80
+  type: vless
+  server: 104.21.89.251
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 24
+  type: vless
+  server: blog.cloudflare.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 50
+  type: vless
+  server: 104.18.37.154
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 10
+  type: vless
+  server: cu.877774.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 72
+  type: vless
+  server: 172.66.0.118
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 63
+  type: vless
+  server: 172.64.152.138
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 27
+  type: vless
+  server: www.digitalocean.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
 - name: 🇺🇸美国 17
   type: vless
   server: www.pcmag.com
@@ -1206,9 +669,535 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 🇺🇸美国 46
+- name: 🇺🇸美国 64
   type: vless
-  server: 104.17.136.107
+  server: 104.18.37.57
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 87
+  type: vless
+  server: 172.67.74.177
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 14
+  type: vless
+  server: 162.159.153.209
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 11
+  type: vless
+  server: ct.090227.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 84
+  type: vless
+  server: 104.25.251.142
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 71
+  type: vless
+  server: 172.66.0.172
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇵🇱波兰直连
+  type: vless
+  server: 212.2.34.190
+  port: 443
+  uuid: 5e080dc4-90ba-4cf1-b87b-cb6c1618c441
+  network: tcp
+  tls: true
+  servername: 3f5607t.nl16.dunmore.icu
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: OjLew3k2i-OMQApqO51ESZywLjXGpYr2CVEy7TE0mWk
+    short-id: 9efb5271d6c5a1c1
+  client-fingerprint: firefox
+- name: 🇷🇺俄罗斯直连 13
+  type: vless
+  server: 138.16.185.27
+  port: 443
+  uuid: Fluffy_VPN-31IiMnqX
+  network: tcp
+  tls: true
+  servername: ya.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 879p0H6n4rszvZ0O_TAJ-I5qH24a2Wkm03wYIF_jqiI
+    short-id: ''
+  client-fingerprint: chrome
+- name: '🇺🇸美国 05 #3'
+  type: vmess
+  server: 188.208.48.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '🇨🇦加拿大 12 #2'
+  type: vless
+  server: 162.159.152.53
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇮🇩印度尼西亚 01 #2'
+  type: vmess
+  server: 87.229.48.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇪🇸西班牙 01
+  type: vless
+  server: 170.62.194.102
+  port: 443
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  network: tcp
+  tls: true
+  servername: anytype.io
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  client-fingerprint: chrome
+- name: '🇨🇦加拿大 09 #3'
+  type: vless
+  server: 162.159.152.69
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 'DE德国 米贝 #2'
+  type: vless
+  server: 157.22.192.234
+  port: 443
+  uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
+  network: tcp
+  tls: true
+  servername: www.lamoda.ru
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
+    short-id: 14b06766e0c1d3b2
+  client-fingerprint: firefox
+- name: '🇺🇸美国 10 #2'
+  type: vmess
+  server: 68.67.199.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '🇺🇸美国 01 #2'
+  type: vmess
+  server: 185.230.230.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇹🇭泰国 02
+  type: vless
+  server: 170.62.194.103
+  port: 443
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  network: tcp
+  tls: true
+  servername: anytype.io
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  client-fingerprint: chrome
+- name: '🇩🇪德国 03 #2'
+  type: vmess
+  server: 185.176.204.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸美国 82
+  type: vless
+  server: 104.25.240.209
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇨🇦加拿大 10 #2'
+  type: vless
+  server: 162.159.153.144
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 02
+  type: vmess
+  server: 185.215.132.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: '🇺🇸美国 04 #2'
+  type: vless
+  server: 188.208.49.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+- name: '🇩🇪 德国 DEU #3'
+  type: ss
+  server: 34.241.244.177
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: ids8OqmKieWf4/K+wufhH7vs32vcCkKMzZfTm6z0KYs=
+- name: '🇰🇷韩国 03 #2'
+  type: vless
+  server: www.musinsa.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇺🇸 美国 USA #7'
+  type: vless
+  server: aws16-beee.ir-learn.com
+  port: 443
+  uuid: fd609c20-40c8-4ac8-a294-28f8a40bc6ad
+  network: ws
+  tls: true
+  servername: aws16-beee.ir-learn.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=j5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve
+    headers:
+      Host: aws16-beee.ir-learn.com
+- name: '🇺🇸美国 02 #3'
+  type: ss
+  server: 172.111.38.232
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇬🇧英国 01
+  type: anytls
+  server: gb011.fjolskylduoryggisverndar.com
+  port: 443
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+  sni: gb011.fjolskylduoryggisverndar.com
+- name: 🇺🇸美国 40
+  type: vless
+  server: 172.66.214.132
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 20
+  type: vless
+  server: www.wto.org
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 30
+  type: vless
+  server: www.hltv.org
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 58
+  type: vless
+  server: 104.19.149.171
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 03
+  type: vless
+  server: 172.64.151.178
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 07
+  type: vless
+  server: 104.18.40.199
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 67
+  type: vless
+  server: 172.64.150.17
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 65
+  type: vless
+  server: 172.64.145.58
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 97
+  type: vless
+  server: 104.17.189.171
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇺🇸美国 45
+  type: vless
+  server: 104.17.135.4
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇫🇮FI 2 2 0MB s
+  type: ss
+  server: 65.109.214.14
+  port: 3036
+  cipher: chacha20-ietf-poly1305
+  password: oEIwqvy6WfbQ6Yze4IOb_16U-obRWY6w
+- name: '🇺🇸美国 06 #2'
+  type: vless
+  server: cu.090227.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇨🇦加拿大 08
+  type: vless
+  server: 104.17.149.31
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇪🇸西班牙
+  type: vmess
+  server: 151.247.78.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸美国 99
+  type: vless
+  server: 104.18.99.69
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: '🇺🇸美国 01 #5'
+  type: ss
+  server: 188.208.48.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇺🇸美国 83
+  type: vless
+  server: 104.25.244.43
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  servername: xx.jimobenpao.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 🇦🇹奥地利
+  type: vmess
+  server: 82.110.60.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇨🇦加拿大 12
+  type: vless
+  server: www.garmin.com
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   network: ws
@@ -1225,6 +1214,16 @@ proxies:
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇳🇬尼日利亚
+  type: vmess
+  server: 31.57.98.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: '🇩🇪德国 08 #3'
   type: vmess
   server: 64.204.147.89
@@ -1235,25 +1234,9 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: 🇫🇮FI 2 2 0MB s
-  type: ss
-  server: 65.109.214.14
-  port: 3036
-  cipher: chacha20-ietf-poly1305
-  password: oEIwqvy6WfbQ6Yze4IOb_16U-obRWY6w
 - name: 🇧🇷巴西 12
   type: vmess
   server: 151.244.213.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇳🇬尼日利亚
-  type: vmess
-  server: 31.57.98.15
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1274,17 +1257,16 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
-- name: 🇩🇪德国 06
-  type: anytls
-  server: de004.fjolskylduoryggisverndar.com
-  port: 443
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-- name: DE德国 米贝
-  type: anytls
-  server: a54ge.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  sni: docs.microsoft.com
+- name: '🇩🇪德国 01 #3'
+  type: vmess
+  server: 64.204.147.161
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
 - name: 🇧🇷巴西 04
   type: vless
   server: 151.244.213.43
@@ -1298,6 +1280,38 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
+- name: 🇩🇪德国 06
+  type: anytls
+  server: de004.fjolskylduoryggisverndar.com
+  port: 443
+  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
+- name: 🇩🇪德国 10
+  type: vless
+  server: 151.242.31.25
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+- name: '🇩🇪德国 04 #2'
+  type: vless
+  server: c2a3fcg.de27.hopnode.icu
+  port: 443
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  network: grpc
+  tls: true
+  servername: c2a3fcg.de27.hopnode.icu
+  reality-opts:
+    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
+    short-id: 54a479e84023e8c0
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 7b9452553f64
 - name: '🇩🇪德国 06 #3'
   type: vmess
   server: 64.204.147.251
@@ -1308,18 +1322,6 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸美国 05
-  type: vless
-  server: 9ac4c071.al2.garnetvale.icu
-  port: 443
-  uuid: d950b671-b4da-4aac-892f-843d1ecda814
-  network: tcp
-  tls: true
-  servername: 9ac4c071.al2.garnetvale.icu
-  reality-opts:
-    public-key: DuMJ_cgIZvbv-CU7LQY-BmT5beV72A0d6LZ22UhKxxw
-    short-id: 73ab552cac9140e2
-  client-fingerprint: firefox
 - name: '🇩🇪德国 02 #3'
   type: vless
   server: 64.204.147.25
@@ -1333,16 +1335,6 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
-- name: '🇩🇪德国 01 #3'
-  type: vmess
-  server: 64.204.147.161
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  servername: xmfhlpy.com
 - name: 🇫🇷法国 02
   type: vmess
   server: 202.50.253.69
@@ -1353,61 +1345,9 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: '🇺🇸美国 15 #2'
-  type: vless
-  server: 112.121.184.194
-  port: 10002
-  uuid: 3f66a75b-bea0-4ff7-9f3e-292186dea758
-  network: tcp
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: Ar36unLg6MCbFSnbEoGRdgK9kgIH4p4GE5KYxRpg7DE
-    short-id: 9c131dce
-  client-fingerprint: qq
-- name: '🇨🇦加拿大 09 #3'
-  type: vless
-  server: 162.159.152.69
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: '🇺🇸美国 09 #2'
-  type: vless
-  server: cmcc.877774.xyz
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 'US美国 米贝 #37'
+- name: 🇳🇱荷兰直连 19
   type: vmess
-  server: 188.114.96.3
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  servername: v2ray1.dozapp.xyz
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-- name: 🇧🇪比利时 01
-  type: vmess
-  server: 82.152.192.231
+  server: 217.217.212.51
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1415,6 +1355,19 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
+- name: 🇹🇭泰国 03
+  type: vless
+  server: 170.62.194.104
+  port: 443
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  network: tcp
+  tls: true
+  servername: anytype.io
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  client-fingerprint: chrome
 - name: 🇺🇸美国 11
   type: vless
   server: bestcf.030101.xyz
@@ -1428,15 +1381,9 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 🇫🇮FI 1 2 4MB s
-  type: ss
-  server: 13.140.198.99
-  port: 7341
-  cipher: chacha20-ietf-poly1305
-  password: xncV7u7I9d4RH22tGv_cisjitXez8003
-- name: 🇺🇸美国 41
+- name: 🇺🇸美国 94
   type: vless
-  server: 104.17.31.117
+  server: 104.18.93.7
   port: 443
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
   network: ws
@@ -1447,303 +1394,255 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 🇩🇪 德国 DEU
-  type: ss
-  server: 3.251.96.193
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: n8rZ0rlTspRbKPFxPaLJ3om6ZlQGoUT2GPXNT9j1AiA=
-- name: 🇺🇸美国 67
-  type: vless
-  server: 172.64.150.17
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 🇪🇸西班牙 01
-  type: vless
-  server: 170.62.194.102
-  port: 443
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  network: tcp
-  tls: true
-  servername: anytype.io
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  client-fingerprint: chrome
 proxy-groups:
 - name: 节点选择
   type: select
   proxies:
   - 自动选择
   - DIRECT
-  - '🇺🇸美国 14 #2'
-  - 🇺🇸美国 10
-  - 🇳🇱荷兰 02
-  - 🇺🇸美国 30
-  - 🇨🇦加拿大 10
-  - 🇺🇸美国 63
   - 🇺🇸美国 07
-  - TW台湾 米贝
   - 🇺🇸美国 06
-  - 🇺🇸美国 98
-  - '🇨🇦加拿大 10 #2'
-  - 🇩🇪DE 9 1 9MB s
-  - 🇨🇦加拿大 04
-  - 🇨🇦加拿大 12
-  - 🇺🇸美国 43
-  - 🇺🇸美国 58
-  - 🇨🇦加拿大 02
-  - '🇺🇸美国 12 #3'
-  - 🇨🇦加拿大 08
-  - 🇺🇸美国 97
-  - '🇨🇦加拿大 12 #2'
-  - 🇺🇸美国 71
-  - 🇩🇪德国 05
-  - 🇫🇷法国 04
-  - 🇺🇸美国 42
-  - '🇰🇷韩国 02 #2'
-  - 🇺🇸美国 38
-  - '🇨🇦加拿大 02 #2'
-  - '🇭🇰香港 02 #2'
-  - 🇺🇸美国 56
-  - 🇺🇸美国 45
-  - 🇨🇦加拿大 11
-  - 🇰🇷韩国 01
-  - 🇺🇸美国 72
-  - '🇩🇪德国 04 #2'
-  - 🇺🇸美国 88
-  - 🇺🇸美国 99
-  - 🇺🇸美国 24
-  - '🇺🇸美国 05 #2'
-  - 🇨🇦加拿大 06
-  - 🇺🇸美国 08
-  - 🇺🇸美国 65
-  - 🇨🇦加拿大 09
-  - 🇺🇸美国 57
-  - 🇺🇸美国 27
-  - 🇺🇸美国 101
-  - 🇺🇸美国 94
-  - 🇦🇹奥地利
-  - 🇷🇺俄罗斯直连 11
-  - 🇺🇸美国 82
-  - '🇺🇸美国 06 #2'
-  - 🇺🇸美国 84
-  - 🇺🇸美国 20
-  - 🇩🇪DE 5 868KB s
-  - 🇺🇸美国 87
-  - '🇺🇸美国 02 #2'
-  - 🇪🇸西班牙
-  - 🇨🇦加拿大 01
-  - 🇺🇸美国 81
-  - 🇷🇺俄罗斯直连 13
-  - 🇨🇦加拿大 07
-  - 🇺🇸美国 40
-  - 🇨🇦加拿大 03
-  - 🇨🇦加拿大 05
-  - 🇨🇦加拿大 21
-  - '🇱🇹 立陶宛 LTU #2'
-  - 🇨🇦加拿大 13
-  - '🇺🇸美国 01 #4'
-  - '🇮🇩印度尼西亚 01 #2'
-  - 🇺🇸美国 02
-  - 🇺🇸美国 100
-  - 🇨🇦加拿大 14
-  - 🇺🇸美国 80
-  - '🇭🇰香港 04 #2'
-  - 🇺🇸美国 83
-  - 'DE德国 米贝 #2'
-  - 🇩🇪DE 10 2 4MB s
-  - '🇺🇸美国 02 #3'
-  - '🇩🇪 德国 DEU #3'
-  - '🇺🇸美国 01 #2'
-  - 'DE德国 米贝 #3'
-  - '🇺🇸美国 10 #2'
-  - 🇹🇭泰国 03
-  - ❓Other 1 1 1MB s
-  - 🇵🇱波兰直连
-  - '🇺🇸美国 01 #5'
-  - '🇩🇪德国 03 #2'
-  - '🇺🇸 美国 USA #7'
-  - '🇺🇸美国 05 #3'
-  - 🇺🇸美国 50
-  - 🇳🇱荷兰直连 19
-  - 🇹🇭泰国 02
-  - 🇺🇸美国 64
-  - 🇺🇸美国 78
-  - 🇩🇪德国 10
-  - '🇰🇷韩国 03 #2'
-  - 🇬🇧英国 01
-  - '🇺🇸美国 04 #2'
-  - 🇺🇸美国 61
-  - 🇹🇼台湾 02
-  - 🇺🇸美国 03
-  - 🇺🇸美国 17
-  - 🇺🇸美国 46
-  - 🇧🇷巴西 09
-  - '🇩🇪德国 08 #3'
-  - 🇫🇮FI 2 2 0MB s
-  - 🇧🇷巴西 12
-  - 🇳🇬尼日利亚
-  - 🇧🇷巴西 13
-  - 🇩🇪德国 06
+  - TW台湾 米贝
   - DE德国 米贝
-  - 🇧🇷巴西 04
-  - '🇩🇪德国 06 #3'
-  - 🇺🇸美国 05
-  - '🇩🇪德国 02 #3'
-  - '🇩🇪德国 01 #3'
-  - 🇫🇷法国 02
-  - '🇺🇸美国 15 #2'
-  - '🇨🇦加拿大 09 #3'
-  - '🇺🇸美国 09 #2'
-  - 'US美国 米贝 #37'
-  - 🇧🇪比利时 01
-  - 🇺🇸美国 11
-  - 🇫🇮FI 1 2 4MB s
-  - 🇺🇸美国 41
+  - 🇩🇪DE 5 868KB s
   - 🇩🇪 德国 DEU
-  - 🇺🇸美国 67
+  - 🇺🇸美国 38
+  - 🇩🇪德国 05
+  - 🇨🇦加拿大 13
+  - 🇧🇪比利时 01
+  - 🇨🇦加拿大 02
+  - 🇫🇷法国 04
+  - 🇺🇸美国 88
+  - '🇭🇰香港 04 #2'
+  - '🇺🇸美国 12 #3'
+  - 🇨🇦加拿大 05
+  - '🇨🇦加拿大 02 #2'
+  - 🇰🇷韩国 01
+  - 🇫🇮FI 1 2 4MB s
+  - 🇺🇸美国 56
+  - '🇺🇸美国 05 #2'
+  - 🇹🇼台湾 02
+  - 🇺🇸美国 98
+  - 🇺🇸美国 78
+  - 🇺🇸美国 61
+  - 🇷🇺俄罗斯直连 11
+  - 🇺🇸美国 57
+  - '🇺🇸美国 01 #4'
+  - 🇨🇦加拿大 01
+  - '🇺🇸美国 14 #2'
+  - 🇨🇦加拿大 10
+  - 🇺🇸美国 42
+  - 🇺🇸美国 100
+  - 🇨🇦加拿大 06
+  - 🇺🇸美国 101
+  - '🇺🇸美国 02 #2'
+  - 🇳🇱荷兰 02
+  - '🇱🇹 立陶宛 LTU #2'
+  - '🇺🇸美国 09 #2'
+  - 🇺🇸美国 81
+  - 🇺🇸美国 43
+  - '🇰🇷韩国 02 #2'
+  - 🇨🇦加拿大 04
+  - 🇺🇸美国 03
+  - 🇺🇸美国 46
+  - 🇩🇪DE 10 2 4MB s
+  - 🇺🇸美国 41
+  - 🇨🇦加拿大 21
+  - 🇨🇦加拿大 09
+  - 🇺🇸美国 80
+  - 🇺🇸美国 24
+  - 🇺🇸美国 50
+  - 🇺🇸美国 10
+  - 🇺🇸美国 72
+  - 🇺🇸美国 63
+  - 🇺🇸美国 27
+  - 🇺🇸美国 17
+  - 🇺🇸美国 64
+  - 🇺🇸美国 87
+  - 🇨🇦加拿大 14
+  - 🇨🇦加拿大 11
+  - 🇺🇸美国 84
+  - 🇺🇸美国 71
+  - 🇵🇱波兰直连
+  - 🇷🇺俄罗斯直连 13
+  - '🇺🇸美国 05 #3'
+  - '🇨🇦加拿大 12 #2'
+  - '🇮🇩印度尼西亚 01 #2'
   - 🇪🇸西班牙 01
+  - '🇨🇦加拿大 09 #3'
+  - 'DE德国 米贝 #2'
+  - '🇺🇸美国 10 #2'
+  - '🇺🇸美国 01 #2'
+  - 🇹🇭泰国 02
+  - '🇩🇪德国 03 #2'
+  - 🇺🇸美国 82
+  - '🇨🇦加拿大 10 #2'
+  - 🇺🇸美国 02
+  - '🇺🇸美国 04 #2'
+  - '🇩🇪 德国 DEU #3'
+  - '🇰🇷韩国 03 #2'
+  - '🇺🇸 美国 USA #7'
+  - '🇺🇸美国 02 #3'
+  - 🇬🇧英国 01
+  - 🇺🇸美国 40
+  - 🇺🇸美国 20
+  - 🇺🇸美国 30
+  - 🇺🇸美国 58
+  - 🇨🇦加拿大 03
+  - 🇨🇦加拿大 07
+  - 🇺🇸美国 67
+  - 🇺🇸美国 65
+  - 🇺🇸美国 97
+  - 🇺🇸美国 45
+  - 🇫🇮FI 2 2 0MB s
+  - '🇺🇸美国 06 #2'
+  - 🇨🇦加拿大 08
+  - 🇪🇸西班牙
+  - 🇺🇸美国 99
+  - '🇺🇸美国 01 #5'
+  - 🇺🇸美国 83
+  - 🇦🇹奥地利
+  - 🇨🇦加拿大 12
+  - 🇧🇷巴西 09
+  - 🇳🇬尼日利亚
+  - '🇩🇪德国 08 #3'
+  - 🇧🇷巴西 12
+  - 🇧🇷巴西 13
+  - '🇩🇪德国 01 #3'
+  - 🇧🇷巴西 04
+  - 🇩🇪德国 06
+  - 🇩🇪德国 10
+  - '🇩🇪德国 04 #2'
+  - '🇩🇪德国 06 #3'
+  - '🇩🇪德国 02 #3'
+  - 🇫🇷法国 02
+  - 🇳🇱荷兰直连 19
+  - 🇹🇭泰国 03
+  - 🇺🇸美国 11
+  - 🇺🇸美国 94
 - name: 自动选择
   type: url-test
   proxies:
-  - '🇺🇸美国 14 #2'
-  - 🇺🇸美国 10
-  - 🇳🇱荷兰 02
-  - 🇺🇸美国 30
-  - 🇨🇦加拿大 10
-  - 🇺🇸美国 63
   - 🇺🇸美国 07
-  - TW台湾 米贝
   - 🇺🇸美国 06
-  - 🇺🇸美国 98
-  - '🇨🇦加拿大 10 #2'
-  - 🇩🇪DE 9 1 9MB s
-  - 🇨🇦加拿大 04
-  - 🇨🇦加拿大 12
-  - 🇺🇸美国 43
-  - 🇺🇸美国 58
-  - 🇨🇦加拿大 02
-  - '🇺🇸美国 12 #3'
-  - 🇨🇦加拿大 08
-  - 🇺🇸美国 97
-  - '🇨🇦加拿大 12 #2'
-  - 🇺🇸美国 71
-  - 🇩🇪德国 05
-  - 🇫🇷法国 04
-  - 🇺🇸美国 42
-  - '🇰🇷韩国 02 #2'
-  - 🇺🇸美国 38
-  - '🇨🇦加拿大 02 #2'
-  - '🇭🇰香港 02 #2'
-  - 🇺🇸美国 56
-  - 🇺🇸美国 45
-  - 🇨🇦加拿大 11
-  - 🇰🇷韩国 01
-  - 🇺🇸美国 72
-  - '🇩🇪德国 04 #2'
-  - 🇺🇸美国 88
-  - 🇺🇸美国 99
-  - 🇺🇸美国 24
-  - '🇺🇸美国 05 #2'
-  - 🇨🇦加拿大 06
-  - 🇺🇸美国 08
-  - 🇺🇸美国 65
-  - 🇨🇦加拿大 09
-  - 🇺🇸美国 57
-  - 🇺🇸美国 27
-  - 🇺🇸美国 101
-  - 🇺🇸美国 94
-  - 🇦🇹奥地利
-  - 🇷🇺俄罗斯直连 11
-  - 🇺🇸美国 82
-  - '🇺🇸美国 06 #2'
-  - 🇺🇸美国 84
-  - 🇺🇸美国 20
-  - 🇩🇪DE 5 868KB s
-  - 🇺🇸美国 87
-  - '🇺🇸美国 02 #2'
-  - 🇪🇸西班牙
-  - 🇨🇦加拿大 01
-  - 🇺🇸美国 81
-  - 🇷🇺俄罗斯直连 13
-  - 🇨🇦加拿大 07
-  - 🇺🇸美国 40
-  - 🇨🇦加拿大 03
-  - 🇨🇦加拿大 05
-  - 🇨🇦加拿大 21
-  - '🇱🇹 立陶宛 LTU #2'
-  - 🇨🇦加拿大 13
-  - '🇺🇸美国 01 #4'
-  - '🇮🇩印度尼西亚 01 #2'
-  - 🇺🇸美国 02
-  - 🇺🇸美国 100
-  - 🇨🇦加拿大 14
-  - 🇺🇸美国 80
-  - '🇭🇰香港 04 #2'
-  - 🇺🇸美国 83
-  - 'DE德国 米贝 #2'
-  - 🇩🇪DE 10 2 4MB s
-  - '🇺🇸美国 02 #3'
-  - '🇩🇪 德国 DEU #3'
-  - '🇺🇸美国 01 #2'
-  - 'DE德国 米贝 #3'
-  - '🇺🇸美国 10 #2'
-  - 🇹🇭泰国 03
-  - ❓Other 1 1 1MB s
-  - 🇵🇱波兰直连
-  - '🇺🇸美国 01 #5'
-  - '🇩🇪德国 03 #2'
-  - '🇺🇸 美国 USA #7'
-  - '🇺🇸美国 05 #3'
-  - 🇺🇸美国 50
-  - 🇳🇱荷兰直连 19
-  - 🇹🇭泰国 02
-  - 🇺🇸美国 64
-  - 🇺🇸美国 78
-  - 🇩🇪德国 10
-  - '🇰🇷韩国 03 #2'
-  - 🇬🇧英国 01
-  - '🇺🇸美国 04 #2'
-  - 🇺🇸美国 61
-  - 🇹🇼台湾 02
-  - 🇺🇸美国 03
-  - 🇺🇸美国 17
-  - 🇺🇸美国 46
-  - 🇧🇷巴西 09
-  - '🇩🇪德国 08 #3'
-  - 🇫🇮FI 2 2 0MB s
-  - 🇧🇷巴西 12
-  - 🇳🇬尼日利亚
-  - 🇧🇷巴西 13
-  - 🇩🇪德国 06
+  - TW台湾 米贝
   - DE德国 米贝
-  - 🇧🇷巴西 04
-  - '🇩🇪德国 06 #3'
-  - 🇺🇸美国 05
-  - '🇩🇪德国 02 #3'
-  - '🇩🇪德国 01 #3'
-  - 🇫🇷法国 02
-  - '🇺🇸美国 15 #2'
-  - '🇨🇦加拿大 09 #3'
-  - '🇺🇸美国 09 #2'
-  - 'US美国 米贝 #37'
-  - 🇧🇪比利时 01
-  - 🇺🇸美国 11
-  - 🇫🇮FI 1 2 4MB s
-  - 🇺🇸美国 41
+  - 🇩🇪DE 5 868KB s
   - 🇩🇪 德国 DEU
-  - 🇺🇸美国 67
+  - 🇺🇸美国 38
+  - 🇩🇪德国 05
+  - 🇨🇦加拿大 13
+  - 🇧🇪比利时 01
+  - 🇨🇦加拿大 02
+  - 🇫🇷法国 04
+  - 🇺🇸美国 88
+  - '🇭🇰香港 04 #2'
+  - '🇺🇸美国 12 #3'
+  - 🇨🇦加拿大 05
+  - '🇨🇦加拿大 02 #2'
+  - 🇰🇷韩国 01
+  - 🇫🇮FI 1 2 4MB s
+  - 🇺🇸美国 56
+  - '🇺🇸美国 05 #2'
+  - 🇹🇼台湾 02
+  - 🇺🇸美国 98
+  - 🇺🇸美国 78
+  - 🇺🇸美国 61
+  - 🇷🇺俄罗斯直连 11
+  - 🇺🇸美国 57
+  - '🇺🇸美国 01 #4'
+  - 🇨🇦加拿大 01
+  - '🇺🇸美国 14 #2'
+  - 🇨🇦加拿大 10
+  - 🇺🇸美国 42
+  - 🇺🇸美国 100
+  - 🇨🇦加拿大 06
+  - 🇺🇸美国 101
+  - '🇺🇸美国 02 #2'
+  - 🇳🇱荷兰 02
+  - '🇱🇹 立陶宛 LTU #2'
+  - '🇺🇸美国 09 #2'
+  - 🇺🇸美国 81
+  - 🇺🇸美国 43
+  - '🇰🇷韩国 02 #2'
+  - 🇨🇦加拿大 04
+  - 🇺🇸美国 03
+  - 🇺🇸美国 46
+  - 🇩🇪DE 10 2 4MB s
+  - 🇺🇸美国 41
+  - 🇨🇦加拿大 21
+  - 🇨🇦加拿大 09
+  - 🇺🇸美国 80
+  - 🇺🇸美国 24
+  - 🇺🇸美国 50
+  - 🇺🇸美国 10
+  - 🇺🇸美国 72
+  - 🇺🇸美国 63
+  - 🇺🇸美国 27
+  - 🇺🇸美国 17
+  - 🇺🇸美国 64
+  - 🇺🇸美国 87
+  - 🇨🇦加拿大 14
+  - 🇨🇦加拿大 11
+  - 🇺🇸美国 84
+  - 🇺🇸美国 71
+  - 🇵🇱波兰直连
+  - 🇷🇺俄罗斯直连 13
+  - '🇺🇸美国 05 #3'
+  - '🇨🇦加拿大 12 #2'
+  - '🇮🇩印度尼西亚 01 #2'
   - 🇪🇸西班牙 01
+  - '🇨🇦加拿大 09 #3'
+  - 'DE德国 米贝 #2'
+  - '🇺🇸美国 10 #2'
+  - '🇺🇸美国 01 #2'
+  - 🇹🇭泰国 02
+  - '🇩🇪德国 03 #2'
+  - 🇺🇸美国 82
+  - '🇨🇦加拿大 10 #2'
+  - 🇺🇸美国 02
+  - '🇺🇸美国 04 #2'
+  - '🇩🇪 德国 DEU #3'
+  - '🇰🇷韩国 03 #2'
+  - '🇺🇸 美国 USA #7'
+  - '🇺🇸美国 02 #3'
+  - 🇬🇧英国 01
+  - 🇺🇸美国 40
+  - 🇺🇸美国 20
+  - 🇺🇸美国 30
+  - 🇺🇸美国 58
+  - 🇨🇦加拿大 03
+  - 🇨🇦加拿大 07
+  - 🇺🇸美国 67
+  - 🇺🇸美国 65
+  - 🇺🇸美国 97
+  - 🇺🇸美国 45
+  - 🇫🇮FI 2 2 0MB s
+  - '🇺🇸美国 06 #2'
+  - 🇨🇦加拿大 08
+  - 🇪🇸西班牙
+  - 🇺🇸美国 99
+  - '🇺🇸美国 01 #5'
+  - 🇺🇸美国 83
+  - 🇦🇹奥地利
+  - 🇨🇦加拿大 12
+  - 🇧🇷巴西 09
+  - 🇳🇬尼日利亚
+  - '🇩🇪德国 08 #3'
+  - 🇧🇷巴西 12
+  - 🇧🇷巴西 13
+  - '🇩🇪德国 01 #3'
+  - 🇧🇷巴西 04
+  - 🇩🇪德国 06
+  - 🇩🇪德国 10
+  - '🇩🇪德国 04 #2'
+  - '🇩🇪德国 06 #3'
+  - '🇩🇪德国 02 #3'
+  - 🇫🇷法国 02
+  - 🇳🇱荷兰直连 19
+  - 🇹🇭泰国 03
+  - 🇺🇸美国 11
+  - 🇺🇸美国 94
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:
