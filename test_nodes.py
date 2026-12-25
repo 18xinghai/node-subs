@@ -8,7 +8,7 @@ node servers, so testing must happen here.
 Keep rules:
 - delay test success and < 3000ms, then China-side TCP check via
   Globalping CN probes (itdog.cn POST is 405 from non-CN IPs, verified
-  2026-12-24; check-host has no CN nodes) -> keep best 150 by CN tcp ms.
+  2026-12-24; check-host has no CN nodes) -> keep best 250 by CN tcp ms.
   US delay alone kept many nodes unreachable from China (user filtered
   140+ of 186), so CN reachability is the deciding filter.
 - anytls                           -> CN TCP check only
@@ -189,20 +189,20 @@ def main():
     passed.sort(key=lambda p: delays[p["name"]])
     passed_all = len(passed)
     # China-side filter: US delay-passed nodes are often unreachable from
-    # China. Cap candidates at 220 (Globalping unauthenticated limit).
+    # China. Cap candidates at 350 (Globalping unauthenticated limit).
     # anytls is TCP too, so CN-check it as well.
     anytls = [p for p in untested if p.get("type") == "anytls"]
-    candidates = passed[:220] + anytls
+    candidates = passed[:350] + anytls
     cn = cn_tcp_ms(candidates) if candidates else {}
     cn_ok = [p for p in candidates if p["name"] in cn]
     if len(cn_ok) >= 20:
         cn_ok.sort(key=lambda p: cn[p["name"]])
-        passed = cn_ok[:150]
+        passed = cn_ok[:250]
         kept_untested = [p for p in untested if p.get("type") != "anytls"] \
             + [p for p in testable if p["name"] in unsupported]
     else:
         # Globalping unavailable/rate-limited: fall back to delay ranking
-        passed = passed[:150]
+        passed = passed[:250]
         kept_untested = untested \
             + [p for p in testable if p["name"] in unsupported]
     kept = passed + kept_untested
