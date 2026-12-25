@@ -46,6 +46,11 @@ so the extra gates cost count without buying accuracy):
   counted as reprobe_submit_failed, so a rate limit cannot gut the
   list. Re-probe results refresh cn-cache.json.
 - anytls                           -> CN TCP check only
+- http/https                       -> drop (2026-12-25: 44 of 107 kept
+  were http; v2rayNG does not recognize http/https URIs and silently
+  dropped them, so the user's v2 subscription showed only ~50 nodes.
+  Excluding http from the keep entirely gives those slots to
+  protocols the user's v2 client can actually use.)
 - wireguard                        -> drop (UDP, untestable, user asked to remove 2026-12-24)
 - proxy mihomo cannot load         -> keep untested
 - everything else                  -> drop
@@ -60,7 +65,7 @@ import yaml
 
 BASE = pathlib.Path(__file__).parent
 UNTESTED_TYPES = {"anytls"}
-DROP_TYPES = {"wireguard"}
+DROP_TYPES = {"wireguard", "http", "https"}
 TEST_URL = "http://www.gstatic.com/generate_204"
 
 
