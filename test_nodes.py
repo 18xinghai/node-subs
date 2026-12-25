@@ -76,7 +76,7 @@ def v2_name(line):
     return urllib.parse.unquote(urllib.parse.urlparse(line).fragment or "")
 
 
-MAX_PER_SUBNET = 5
+MAX_PER_SUBNET = 8  # was 5; dl_passed 95 -> kept 86 on 2026-12-25, cap was binding
 CAND_MAX_PER_SUBNET = 8
 
 
