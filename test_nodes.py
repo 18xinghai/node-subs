@@ -448,8 +448,7 @@ def main():
     # Diversity: resolve subnet keys once for everything that could be
     # kept, pre-cap CN candidates per /24 (so one provider batch cannot
     # eat the whole probe budget), then cap the final keep at 5 per /24.
-    keys = subnet_keys(passed + untested
-                       + [p for p in testable if p["name"] in unsupported])
+    keys = subnet_keys(proxies)
     # Prefer candidates already known CN-reachable from the probe cache:
     # fresh probes are rate-limited (~250/hour), so spending the
     # candidate budget on known-good nodes fills the keep target even
@@ -470,8 +469,21 @@ def main():
                                    delays[p["name"]]))
     candidates, _ = diverse_take(ranked, cand_cap, keys,
                                  max_per=CAND_MAX_PER_SUBNET)
-    candidates = candidates + [p for p in anytls
-                               if not cached_unreachable(p)]
+    # Rescue known CN-reachable nodes that failed this run's delay
+    # double-test or the candidate diversity cap: cache held 192
+    # reachable server:ports on 2026-12-25 but only 95 reached the
+    # candidate list, while 240 fresh probes beyond the old top-450
+    # yielded 0 new reachable -- CN reachability is concentrated in
+    # the low-delay head, so expanding fresh probing does not help,
+    # but rescuing known-good nodes might. They still must pass the
+    # real download test below, so dead ones are filtered there.
+    cand_names = {p["name"] for p in candidates}
+    rescue = [p for p in testable
+              if p["name"] not in cand_names and cached_reachable(p)]
+    candidates = candidates + rescue + [p for p in anytls
+                                        if not cached_unreachable(p)]
+    excluded_cached_null = sum(1 for p in passed
+                               if cached_unreachable(p))
     cn, probed, fresh_skipped = cn_tcp_ms_cached(candidates) \
         if candidates else ({}, 0, 0)
     cn_ok = [p for p in candidates if p["name"] in cn]
@@ -511,8 +523,8 @@ def main():
                "tested": len(testable),
                "passed_all": passed_all, "cn_candidates": len(candidates),
                "cn_probed": probed, "cn_fresh_skipped": fresh_skipped,
-               "cn_cached_unreachable_excluded":
-                   sum(1 for p in passed if cached_unreachable(p)),
+               "cn_cached_unreachable_excluded": excluded_cached_null,
+               "cn_rescued_cached_reachable": len(rescue),
                "cn_reachable": len(cn_ok),
                "delay_round1": delay_round1,
                "dl_tested": len(dl_pool), "dl_passed": len(dl_ok),
