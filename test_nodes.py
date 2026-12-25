@@ -8,7 +8,15 @@ node servers, so testing must happen here.
 Keep rules:
 - delay test success and < 3000ms, then China-side TCP check via
   Globalping CN probes (itdog.cn POST is 405 from non-CN IPs, verified
-  2026-12-24; check-host has no CN nodes) -> keep best 250 by CN tcp ms.
+  2026-12-24; check-host has no CN nodes) -> keep best N by CN tcp ms.
+  N comes from $KEEP_NODES, else test-config.json {"keep": N} in the
+  repo (push_subs.py --keep writes/pushes it before clash/v2, so each
+  push filters to its own N), else 200. Two-stage updates: stage 1
+  pool 600 keep 150 (fast publish), stage 2 all deduped nodes (~6000,
+  delay test ~5min at concurrency 60/timeout 3s) keep best 200.
+  CN probe results are cached in cn-cache.json (committed by the
+  workflow) for 2h, so stage 2 reuses stage 1 probes instead of
+  doubling Globalping usage past its ~250/hour unauthenticated limit.
   US delay alone kept many nodes unreachable from China (user filtered
   140+ of 186), so CN reachability is the deciding filter.
 - anytls                           -> CN TCP check only
@@ -18,7 +26,7 @@ Keep rules:
 Guards: if kept < 20, or if every tested node fails (environment problem),
 exit non-zero without touching the files.
 """
-import base64, concurrent.futures, json, pathlib, secrets, socket
+import base64, concurrent.futures, json, os, pathlib, secrets, socket
 import subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
 import yaml
@@ -27,6 +35,15 @@ BASE = pathlib.Path(__file__).parent
 UNTESTED_TYPES = {"anytls"}
 DROP_TYPES = {"wireguard"}
 TEST_URL = "http://www.gstatic.com/generate_204"
+
+
+def keep_count():
+    if os.environ.get("KEEP_NODES"):
+        return int(os.environ["KEEP_NODES"])
+    try:
+        return int(json.loads((BASE / "test-config.json").read_text())["keep"])
+    except Exception:
+        return 200
 
 
 def v2_name(line):
@@ -178,6 +195,42 @@ def cn_tcp_ms(proxies, limit_each=1):
     return out
 
 
+def cn_tcp_ms_cached(proxies):
+    """cn_tcp_ms with a 2h on-disk cache keyed by server:port.
+
+    Stage 2's pool is a superset of stage 1's, so most candidates were
+    already probed minutes earlier; reusing those (reachable or not)
+    keeps total probes near one stage's worth. Returns (got, probed).
+    """
+    cache_path = BASE / "cn-cache.json"
+    try:
+        cache = json.loads(cache_path.read_text())
+    except Exception:
+        cache = {}
+    now = time.time()
+    key = lambda p: f"{p['server']}:{p['port']}"
+    got, todo = {}, []
+    for p in proxies:
+        ent = cache.get(key(p))
+        if ent and now - ent.get("ts", 0) < 7200:
+            if ent.get("ms") is not None:
+                got[p["name"]] = ent["ms"]
+        else:
+            todo.append(p)
+    if todo:
+        fresh = cn_tcp_ms(todo)
+        for p in todo:
+            cache[key(p)] = {"ms": fresh.get(p["name"]), "ts": now}
+        got.update(fresh)
+        cache = {k: v for k, v in cache.items()
+                 if now - v.get("ts", 0) < 86400}
+        try:
+            cache_path.write_text(json.dumps(cache))
+        except Exception:
+            pass
+    return got, len(todo)
+
+
 def main():
     clash = yaml.safe_load((BASE / "clash.yaml").read_text())
     proxies = [p for p in (clash.get("proxies") or []) if p.get("type") not in DROP_TYPES]
@@ -188,27 +241,34 @@ def main():
     passed = [p for p in testable if p["name"] in delays]
     passed.sort(key=lambda p: delays[p["name"]])
     passed_all = len(passed)
+    keep = keep_count()
     # China-side filter: US delay-passed nodes are often unreachable from
-    # China. Cap candidates at 350 (Globalping unauthenticated limit).
-    # anytls is TCP too, so CN-check it as well.
+    # China. Candidates scale with keep (150->225, 200->300), capped at
+    # 300 for the Globalping unauthenticated limit (~250/hour; the 2h
+    # probe cache means stage 2 mostly reuses stage 1 results, so the
+    # two stages together stay near one stage's probe count). anytls
+    # is TCP too, so CN-check it as well.
+    cand_cap = min(300, max(220, int(keep * 1.5)))
     anytls = [p for p in untested if p.get("type") == "anytls"]
-    candidates = passed[:350] + anytls
-    cn = cn_tcp_ms(candidates) if candidates else {}
+    candidates = passed[:cand_cap] + anytls
+    cn, probed = cn_tcp_ms_cached(candidates) if candidates else ({}, 0)
     cn_ok = [p for p in candidates if p["name"] in cn]
     if len(cn_ok) >= 20:
         cn_ok.sort(key=lambda p: cn[p["name"]])
-        passed = cn_ok[:250]
+        passed = cn_ok[:keep]
         kept_untested = [p for p in untested if p.get("type") != "anytls"] \
             + [p for p in testable if p["name"] in unsupported]
     else:
         # Globalping unavailable/rate-limited: fall back to delay ranking
-        passed = passed[:250]
+        passed = passed[:keep]
         kept_untested = untested \
             + [p for p in testable if p["name"] in unsupported]
     kept = passed + kept_untested
 
-    summary = {"before": len(proxies), "tested": len(testable),
+    summary = {"keep_target": keep, "before": len(proxies),
+               "tested": len(testable),
                "passed_all": passed_all, "cn_candidates": len(candidates),
+               "cn_probed": probed,
                "cn_reachable": len(cn_ok), "passed": len(passed),
                "untested_kept": len(kept_untested),
                "kept": len(kept)}
