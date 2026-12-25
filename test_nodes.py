@@ -19,6 +19,13 @@ Keep rules:
   doubling Globalping usage past its ~250/hour unauthenticated limit.
   US delay alone kept many nodes unreachable from China (user filtered
   140+ of 186), so CN reachability is the deciding filter.
+- diversity cap: at most 5 kept nodes per /24 subnet (domain servers
+  are resolved to an IP first; unresolvable domains key by hostname,
+  IPv6 by /64). 2026-12-25 one provider's same-/24 ss batch flooded
+  the kept list and none of it worked for the user, so ranking alone
+  is not enough -- force spread across subnets. CN candidates are
+  pre-capped at 8 per /24 so the final 5-cap still has enough
+  distinct subnets to fill the keep target.
 - anytls                           -> CN TCP check only
 - wireguard                        -> drop (UDP, untestable, user asked to remove 2026-12-24)
 - proxy mihomo cannot load         -> keep untested
@@ -26,8 +33,9 @@ Keep rules:
 Guards: if kept < 20, or if every tested node fails (environment problem),
 exit non-zero without touching the files.
 """
-import base64, concurrent.futures, json, os, pathlib, secrets, socket
-import subprocess, sys, tempfile, time, urllib.parse, urllib.request
+import base64, concurrent.futures, ipaddress, json, os, pathlib, secrets
+import socket, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+from collections import Counter
 
 import yaml
 
@@ -55,6 +63,66 @@ def v2_name(line):
         except Exception:
             return ""
     return urllib.parse.unquote(urllib.parse.urlparse(line).fragment or "")
+
+
+MAX_PER_SUBNET = 5
+CAND_MAX_PER_SUBNET = 8
+
+
+def _subnet_of_ip(ip):
+    addr = ipaddress.ip_address(ip)
+    bits = 24 if addr.version == 4 else 64
+    return str(ipaddress.ip_network(f"{ip}/{bits}", strict=False))
+
+
+def subnet_keys(proxies):
+    """Map proxy name -> diversity key: its server's /24 (IPv6: /64).
+
+    Domain servers are resolved (concurrently) so many hostnames
+    pointing into one provider /24 still share one cap; a domain that
+    does not resolve keys by hostname. Resolution failure must never
+    break filtering, hence the broad fallback.
+    """
+    keys, domains = {}, {}
+    for p in proxies:
+        server = str(p.get("server") or "")
+        try:
+            keys[p["name"]] = _subnet_of_ip(server)
+        except ValueError:
+            domains.setdefault(server.lower(), []).append(p["name"])
+
+    def resolve(host):
+        try:
+            infos = socket.getaddrinfo(host, None, socket.AF_INET,
+                                       socket.SOCK_STREAM)
+            return host, _subnet_of_ip(infos[0][4][0])
+        except Exception:
+            return host, f"host:{host}"
+
+    if domains:
+        with concurrent.futures.ThreadPoolExecutor(32) as ex:
+            for host, key in ex.map(resolve, list(domains)):
+                for name in domains[host]:
+                    keys[name] = key
+    return keys
+
+
+def diverse_take(ranked, limit, keys, max_per=MAX_PER_SUBNET, counts=None):
+    """Take up to `limit` from best-first `ranked`, at most `max_per`
+    per subnet key. `counts` carries already-kept subnet usage so a
+    later group (untested) shares the same cap. Returns (taken, counts).
+    """
+    counts = Counter(counts or {})
+    taken = []
+    for p in ranked:
+        if len(taken) >= limit:
+            break
+        key = keys.get(p["name"], f"host:{p.get('server')}")
+        if counts[key] >= max_per:
+            continue
+        counts[key] += 1
+        taken.append(p)
+    return taken, counts
 
 
 def delay_test(proxies):
@@ -250,19 +318,29 @@ def main():
     # is TCP too, so CN-check it as well.
     cand_cap = min(300, max(220, int(keep * 1.5)))
     anytls = [p for p in untested if p.get("type") == "anytls"]
-    candidates = passed[:cand_cap] + anytls
+    # Diversity: resolve subnet keys once for everything that could be
+    # kept, pre-cap CN candidates per /24 (so one provider batch cannot
+    # eat the whole probe budget), then cap the final keep at 5 per /24.
+    keys = subnet_keys(passed + untested
+                       + [p for p in testable if p["name"] in unsupported])
+    candidates, _ = diverse_take(passed, cand_cap, keys,
+                                 max_per=CAND_MAX_PER_SUBNET)
+    candidates = candidates + anytls
     cn, probed = cn_tcp_ms_cached(candidates) if candidates else ({}, 0)
     cn_ok = [p for p in candidates if p["name"] in cn]
     if len(cn_ok) >= 20:
         cn_ok.sort(key=lambda p: cn[p["name"]])
-        passed = cn_ok[:keep]
-        kept_untested = [p for p in untested if p.get("type") != "anytls"] \
+        passed, counts = diverse_take(cn_ok, keep, keys)
+        rest_untested = [p for p in untested if p.get("type") != "anytls"] \
             + [p for p in testable if p["name"] in unsupported]
     else:
         # Globalping unavailable/rate-limited: fall back to delay ranking
-        passed = passed[:keep]
-        kept_untested = untested \
+        passed, counts = diverse_take(passed, keep, keys)
+        rest_untested = untested \
             + [p for p in testable if p["name"] in unsupported]
+    # Untested nodes share the same per-/24 cap as the tested keep.
+    kept_untested, counts = diverse_take(rest_untested, len(rest_untested),
+                                         keys, counts=counts)
     kept = passed + kept_untested
 
     summary = {"keep_target": keep, "before": len(proxies),
@@ -271,7 +349,10 @@ def main():
                "cn_probed": probed,
                "cn_reachable": len(cn_ok), "passed": len(passed),
                "untested_kept": len(kept_untested),
-               "kept": len(kept)}
+               "kept": len(kept),
+               "distinct_subnets": len(counts),
+               "max_per_subnet": max(counts.values()) if counts else 0,
+               "by_proto": dict(Counter(p.get("type") for p in kept))}
     if len(passed) == 0 and len(testable) >= 50:
         print(json.dumps({**summary, "error": "all_failed_env_blocked"}))
         sys.exit(3)
