@@ -375,12 +375,18 @@ def load_cn_cache():
         return {}
 
 
-def cn_tcp_ms_cached(proxies):
+def cn_tcp_ms_cached(proxies, max_fresh=240):
     """cn_tcp_ms with a 2h on-disk cache keyed by server:port.
 
     Stage 2's pool is a superset of stage 1's, so most candidates were
     already probed minutes earlier; reusing those (reachable or not)
-    keeps total probes near one stage's worth. Returns (got, probed).
+    keeps total probes near one stage's worth. Fresh probing is capped
+    at max_fresh (Globalping unauthenticated limit ~250/hour per runner
+    IP; each Actions run is a fresh IP, stage1/stage2 are separate
+    runs): candidates are ordered known-good first, then by delay, so
+    the fresh budget goes to the best unprobed nodes and the rest stay
+    unknown (excluded this run, not cached as dead).
+    Returns (got, probed, fresh_skipped).
     """
     cache_path = BASE / "cn-cache.json"
     cache = load_cn_cache()
@@ -394,6 +400,8 @@ def cn_tcp_ms_cached(proxies):
                 got[p["name"]] = ent["ms"]
         else:
             todo.append(p)
+    fresh_skipped = max(0, len(todo) - max_fresh)
+    todo = todo[:max_fresh]
     if todo:
         fresh, submit_failed = cn_tcp_ms(todo)
         for p in todo:
@@ -407,7 +415,7 @@ def cn_tcp_ms_cached(proxies):
             cache_path.write_text(json.dumps(cache))
         except Exception:
             pass
-    return got, len(todo)
+    return got, len(todo), fresh_skipped
 
 
 def main():
@@ -422,14 +430,20 @@ def main():
     passed_all = len(passed)
     keep = keep_count()
     # China-side filter: US delay-passed nodes are often unreachable from
-    # China. Candidates scale with keep (150->337, 200->450): CN
-    # reachability is the real bottleneck (2026-12-25: 93/315 reachable
-    # capped the keep at 86 despite 3071 delay-passed; widening to 615
-    # candidates only reached 95 and burned 321 fresh probes, so 450
-    # balances yield vs the Globalping unauthenticated limit
-    # ~250/hour, helped by the 2h probe cache; submit failures are
-    # excluded and never cached as dead). anytls is TCP too, CN-check it.
-    cand_cap = min(450, max(300, int(keep * 2.25)))
+    # China. CN reachability is the real bottleneck (2026-12-25 funnel:
+    # 6464 deduped -> 3075 delay-passed -> 450 candidates -> 95 CN
+    # reachable -> 87 kept -> user ~30 usable). Sampling that day:
+    # 24 cached-unreachable retested with 3 CN probes each, 0 became
+    # reachable (17 valid measurements), so the probe is not
+    # false-killing; most delay-passed nodes really are unreachable
+    # from China. The lever is candidate count: the old 450 cap was
+    # partly eaten by nodes already cached as unreachable (they occupy
+    # a candidate slot but add nothing), and 3075-450 delay-passed
+    # nodes were never CN-checked at all. Now: cached-unreachable are
+    # excluded from selection, cap is 900 (known-good from cache are
+    # free; fresh probing capped at 240/run for the Globalping
+    # unauthenticated ~250/hour limit). anytls is TCP too, CN-check it.
+    cand_cap = min(900, max(600, int(keep * 4.5)))
     anytls = [p for p in untested if p.get("type") == "anytls"]
     # Diversity: resolve subnet keys once for everything that could be
     # kept, pre-cap CN candidates per /24 (so one provider batch cannot
@@ -442,16 +456,24 @@ def main():
     # when new probing is throttled.
     cache = load_cn_cache()
     now = time.time()
-    def cached_reachable(p):
+    def cache_ent(p):
         ent = cache.get(f"{p['server']}:{p['port']}")
-        return bool(ent and now - ent.get("ts", 0) < 7200
-                    and ent.get("ms") is not None)
-    ranked = sorted(passed, key=lambda p: (not cached_reachable(p),
-                                           delays[p["name"]]))
+        return ent if ent and now - ent.get("ts", 0) < 7200 else None
+    def cached_reachable(p):
+        ent = cache_ent(p)
+        return bool(ent and ent.get("ms") is not None)
+    def cached_unreachable(p):
+        ent = cache_ent(p)
+        return bool(ent and ent.get("ms") is None)
+    ranked = sorted((p for p in passed if not cached_unreachable(p)),
+                    key=lambda p: (not cached_reachable(p),
+                                   delays[p["name"]]))
     candidates, _ = diverse_take(ranked, cand_cap, keys,
                                  max_per=CAND_MAX_PER_SUBNET)
-    candidates = candidates + anytls
-    cn, probed = cn_tcp_ms_cached(candidates) if candidates else ({}, 0)
+    candidates = candidates + [p for p in anytls
+                               if not cached_unreachable(p)]
+    cn, probed, fresh_skipped = cn_tcp_ms_cached(candidates) \
+        if candidates else ({}, 0, 0)
     cn_ok = [p for p in candidates if p["name"] in cn]
     # Real download test on CN-reachable testable candidates (anytls
     # stays CN-checked-only as before). Rank survivors by throughput.
@@ -488,7 +510,9 @@ def main():
     summary = {"keep_target": keep, "before": len(proxies),
                "tested": len(testable),
                "passed_all": passed_all, "cn_candidates": len(candidates),
-               "cn_probed": probed,
+               "cn_probed": probed, "cn_fresh_skipped": fresh_skipped,
+               "cn_cached_unreachable_excluded":
+                   sum(1 for p in passed if cached_unreachable(p)),
                "cn_reachable": len(cn_ok),
                "delay_round1": delay_round1,
                "dl_tested": len(dl_pool), "dl_passed": len(dl_ok),
