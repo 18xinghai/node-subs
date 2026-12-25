@@ -422,12 +422,14 @@ def main():
     passed_all = len(passed)
     keep = keep_count()
     # China-side filter: US delay-passed nodes are often unreachable from
-    # China. Candidates scale with keep (150->225, 200->300), capped at
-    # 300 for the Globalping unauthenticated limit (~250/hour; the 2h
-    # probe cache means stage 2 mostly reuses stage 1 results, so the
-    # two stages together stay near one stage's probe count). anytls
-    # is TCP too, so CN-check it as well.
-    cand_cap = min(300, max(220, int(keep * 1.5)))
+    # China. Candidates scale with keep (150->450, 200->600): CN
+    # reachability is the real bottleneck (2026-12-25: 93/315 reachable
+    # capped the keep at 86 despite 3071 delay-passed), and the 2h
+    # probe cache means most candidates are cache hits (48 fresh probes
+    # of 315 that run), so a 600 cap stays near the Globalping
+    # unauthenticated limit (~250/hour); submit failures are excluded
+    # and never cached as dead. anytls is TCP too, so CN-check it.
+    cand_cap = min(600, max(300, int(keep * 3)))
     anytls = [p for p in untested if p.get("type") == "anytls"]
     # Diversity: resolve subnet keys once for everything that could be
     # kept, pre-cap CN candidates per /24 (so one provider batch cannot
