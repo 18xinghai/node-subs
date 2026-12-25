@@ -404,7 +404,16 @@ def main():
                                         if not cached_unreachable(p)]
     excluded_cached_null = sum(1 for p in passed
                                if cached_unreachable(p))
-    cn, probed, fresh_skipped = cn_tcp_ms_cached(candidates) \
+    # Fresh-probe budget: Globalping unauthenticated limit is ~250
+    # probes/hour per runner IP, and the pre-publish re-probe below
+    # needs ~1 fresh probe per kept node from the SAME budget. First
+    # re-probe run (2026-12-25) let the main check spend 240 fresh,
+    # so 106 of 116 re-probe submissions were rate-limited and the
+    # gate did almost nothing. Cap main fresh probing at 100 and
+    # reserve the rest for the re-probe, which is the deciding gate;
+    # candidates are known-good-first, so 100 fresh still explores.
+    cn, probed, fresh_skipped = cn_tcp_ms_cached(candidates,
+                                                 max_fresh=100) \
         if candidates else ({}, 0, 0)
     cn_ok = [p for p in candidates if p["name"] in cn]
     if len(cn_ok) >= 20:
