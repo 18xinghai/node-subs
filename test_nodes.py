@@ -35,6 +35,16 @@ so the extra gates cost count without buying accuracy):
   the kept list and none of it worked for the user, so ranking alone
   is not enough -- force spread across subnets. CN candidates are
   pre-capped at 8 per /24 as well.
+- pre-publish re-probe (2026-12-25): the final kept list is re-probed
+  fresh with 1 Globalping CN probe per node (deduped by server:port)
+  right before writing clash.yaml/v2.txt, and nodes whose re-probe
+  TCP does not connect are dropped -- anytls included. The main CN
+  check may rest on cache up to 24h old, so a node can pass on stale
+  evidence and already be dead for the user (~127 kept, ~34 usable);
+  the re-probe is the last fresh check. Submission failures (e.g.
+  Globalping 429) are NOT treated as unreachable: those nodes stay,
+  counted as reprobe_submit_failed, so a rate limit cannot gut the
+  list. Re-probe results refresh cn-cache.json.
 - anytls                           -> CN TCP check only
 - wireguard                        -> drop (UDP, untestable, user asked to remove 2026-12-24)
 - proxy mihomo cannot load         -> keep untested
@@ -418,7 +428,57 @@ def main():
                                          keys, counts=counts)
     kept = passed + kept_untested
 
+    # Pre-publish re-probe: fresh 1 CN probe per kept node (anytls and
+    # untested included), drop nodes whose TCP does not connect now.
+    # The main CN check can be cache evidence up to 24h old; this is
+    # the last fresh gate before publishing. Deduped by server:port so
+    # nodes sharing an endpoint cost one probe. Submission failures
+    # (rate limit etc.) keep the node -- unknown is not unreachable.
+    kept_before_reprobe = len(kept)
+    reprobe_removed = reprobe_submit_failed = reprobe_probed = 0
+    if kept:
+        passed_names = {p["name"] for p in passed}
+        uniq = {}
+        for p in kept:
+            uniq.setdefault(f"{p['server']}:{p['port']}", p)
+        endpoints = list(uniq.values())
+        fresh, submit_failed = cn_tcp_ms(endpoints, limit_each=1)
+        reprobe_submit_failed = len(submit_failed)
+        reprobe_probed = len(endpoints) - reprobe_submit_failed
+        failed_keys = {k for k, p in uniq.items()
+                       if p["name"] in submit_failed}
+        ok_keys = {k for k, p in uniq.items() if p["name"] in fresh}
+        survivors = []
+        for p in kept:
+            k = f"{p['server']}:{p['port']}"
+            if k in ok_keys or k in failed_keys:
+                survivors.append(p)
+            else:
+                reprobe_removed += 1
+        kept = survivors
+        passed = [p for p in kept if p["name"] in passed_names]
+        kept_untested = [p for p in kept if p["name"] not in passed_names]
+        counts = Counter(keys.get(p["name"],
+                                  f"host:{p.get('server')}") for p in kept)
+        # Refresh the CN cache with this fresh evidence.
+        cache = load_cn_cache()
+        ts = time.time()
+        for k, p in uniq.items():
+            if p["name"] in submit_failed:
+                continue
+            cache[k] = {"ms": fresh.get(p["name"]), "ts": ts}
+        cache = {k: v for k, v in cache.items()
+                 if ts - v.get("ts", 0) < 86400}
+        try:
+            (BASE / "cn-cache.json").write_text(json.dumps(cache))
+        except Exception:
+            pass
+
     summary = {"keep_target": keep, "before": len(proxies),
+               "kept_before_reprobe": kept_before_reprobe,
+               "reprobe_probed": reprobe_probed,
+               "reprobe_removed": reprobe_removed,
+               "reprobe_submit_failed": reprobe_submit_failed,
                "tested": len(testable),
                "passed_all": passed_all, "cn_candidates": len(candidates),
                "cn_probed": probed, "cn_fresh_skipped": fresh_skipped,
