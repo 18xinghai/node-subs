@@ -20,8 +20,9 @@ Keep rules:
   US delay alone kept many nodes unreachable from China (user filtered
   140+ of 186), so CN reachability is the deciding filter.
 - diversity cap: at most 5 kept nodes per /24 subnet (domain servers
-  are resolved to an IP first; unresolvable domains key by hostname,
-  IPv6 by /64). 2026-12-25 one provider's same-/24 ss batch flooded
+  key by registrable domain -- resolving them collapses all
+  CDN-fronted nodes into a few anycast /24s; IPv6 by /64).
+  2026-12-25 one provider's same-/24 ss batch flooded
   the kept list and none of it worked for the user, so ranking alone
   is not enough -- force spread across subnets. CN candidates are
   pre-capped at 8 per /24 so the final 5-cap still has enough
@@ -76,34 +77,25 @@ def _subnet_of_ip(ip):
 
 
 def subnet_keys(proxies):
-    """Map proxy name -> diversity key: its server's /24 (IPv6: /64).
+    """Map proxy name -> diversity key.
 
-    Domain servers are resolved (concurrently) so many hostnames
-    pointing into one provider /24 still share one cap; a domain that
-    does not resolve keys by hostname. Resolution failure must never
-    break filtering, hence the broad fallback.
+    IP servers key by /24 (IPv6: /64) -- that is where provider
+    batches flood from. Domain servers key by registrable domain,
+    NOT by resolved IP: CDN-fronted nodes (vless/vmess via
+    Cloudflare) all resolve into a handful of anycast /24s, and
+    capping those at 5 collapsed a 200-node keep to 23 on
+    2026-12-25. Per-domain cap still stops one provider's
+    subdomains flooding the list.
     """
-    keys, domains = {}, {}
+    keys = {}
     for p in proxies:
-        server = str(p.get("server") or "")
+        server = str(p.get("server") or "").lower()
         try:
             keys[p["name"]] = _subnet_of_ip(server)
         except ValueError:
-            domains.setdefault(server.lower(), []).append(p["name"])
-
-    def resolve(host):
-        try:
-            infos = socket.getaddrinfo(host, None, socket.AF_INET,
-                                       socket.SOCK_STREAM)
-            return host, _subnet_of_ip(infos[0][4][0])
-        except Exception:
-            return host, f"host:{host}"
-
-    if domains:
-        with concurrent.futures.ThreadPoolExecutor(32) as ex:
-            for host, key in ex.map(resolve, list(domains)):
-                for name in domains[host]:
-                    keys[name] = key
+            labels = [x for x in server.split(".") if x]
+            keys[p["name"]] = "domain:" + ".".join(labels[-2:]) \
+                if len(labels) >= 2 else f"host:{server}"
     return keys
 
 
@@ -248,19 +240,31 @@ def cn_tcp_ms(proxies, limit_each=1):
     def run_batch(batch):
         with concurrent.futures.ThreadPoolExecutor(10) as ex:
             submitted = list(ex.map(submit, batch))
+        # Submission failure (e.g. Globalping 429 rate limit) is NOT
+        # evidence the node is unreachable from China; keep those names
+        # apart so the cache never poisons them as dead for 2h.
+        submit_failed = {name for name, mid in submitted if not mid}
         got = {}
         with concurrent.futures.ThreadPoolExecutor(25) as ex:
             for name, ms in ex.map(fetch, submitted):
                 if ms is not None:
                     got[name] = ms
-        return got
+        return got, submit_failed
 
     batches = [proxies[i:i + 25] for i in range(0, len(proxies), 25)]
-    out = {}
+    out, failed = {}, set()
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
-        for got in ex.map(run_batch, batches):
+        for got, submit_failed in ex.map(run_batch, batches):
             out.update(got)
-    return out
+            failed |= submit_failed
+    return out, failed
+
+
+def load_cn_cache():
+    try:
+        return json.loads((BASE / "cn-cache.json").read_text())
+    except Exception:
+        return {}
 
 
 def cn_tcp_ms_cached(proxies):
@@ -271,10 +275,7 @@ def cn_tcp_ms_cached(proxies):
     keeps total probes near one stage's worth. Returns (got, probed).
     """
     cache_path = BASE / "cn-cache.json"
-    try:
-        cache = json.loads(cache_path.read_text())
-    except Exception:
-        cache = {}
+    cache = load_cn_cache()
     now = time.time()
     key = lambda p: f"{p['server']}:{p['port']}"
     got, todo = {}, []
@@ -286,8 +287,10 @@ def cn_tcp_ms_cached(proxies):
         else:
             todo.append(p)
     if todo:
-        fresh = cn_tcp_ms(todo)
+        fresh, submit_failed = cn_tcp_ms(todo)
         for p in todo:
+            if p["name"] in submit_failed:
+                continue  # rate-limited etc.: unknown, do not cache
             cache[key(p)] = {"ms": fresh.get(p["name"]), "ts": now}
         got.update(fresh)
         cache = {k: v for k, v in cache.items()
@@ -323,7 +326,19 @@ def main():
     # eat the whole probe budget), then cap the final keep at 5 per /24.
     keys = subnet_keys(passed + untested
                        + [p for p in testable if p["name"] in unsupported])
-    candidates, _ = diverse_take(passed, cand_cap, keys,
+    # Prefer candidates already known CN-reachable from the probe cache:
+    # fresh probes are rate-limited (~250/hour), so spending the
+    # candidate budget on known-good nodes fills the keep target even
+    # when new probing is throttled.
+    cache = load_cn_cache()
+    now = time.time()
+    def cached_reachable(p):
+        ent = cache.get(f"{p['server']}:{p['port']}")
+        return bool(ent and now - ent.get("ts", 0) < 7200
+                    and ent.get("ms") is not None)
+    ranked = sorted(passed, key=lambda p: (not cached_reachable(p),
+                                           delays[p["name"]]))
+    candidates, _ = diverse_take(ranked, cand_cap, keys,
                                  max_per=CAND_MAX_PER_SUBNET)
     candidates = candidates + anytls
     cn, probed = cn_tcp_ms_cached(candidates) if candidates else ({}, 0)
