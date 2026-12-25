@@ -5,38 +5,31 @@ rewrite clash.yaml + v2.txt keeping only working nodes.
 Runs in GitHub Actions (full internet egress). The local VM cannot reach
 node servers, so testing must happen here.
 
-Keep rules:
-- delay test TWICE (round 2 retests round-1 survivors; both must
-  succeed < 3000ms -- one lucky generate_204 pass kept many dead
-  nodes, user measured only 32/189 usable 2026-12-25), then
-  China-side TCP check via
+Keep rules (user decision 2026-12-25: no speed testing, just keep
+what connects -- the stricter double-delay + download-speed gates
+kept only ~100 nodes and still only ~30 worked on the user's line,
+so the extra gates cost count without buying accuracy):
+- delay test ONCE (< 3000ms), then China-side TCP check via
   Globalping CN probes (itdog.cn POST is 405 from non-CN IPs, verified
-  2026-12-24; check-host has no CN nodes) -> keep best N by CN tcp ms.
+  2026-12-24; check-host has no CN nodes). Keep = delay passed once
+  AND CN TCP reachable, up to N, ranked by CN tcp ms.
   N comes from $KEEP_NODES, else test-config.json {"keep": N} in the
   repo (push_subs.py --keep writes/pushes it before clash/v2, so each
-  push filters to its own N), else 200. Two-stage updates: stage 1
+  push filters to its own N), else 300. Two-stage updates: stage 1
   pool 600 keep 150 (fast publish), stage 2 all deduped nodes (~6000,
-  delay test ~5min at concurrency 60/timeout 3s) keep best 200.
+  delay test at concurrency 60/timeout 3s) keep up to 300.
   CN probe results are cached in cn-cache.json (committed by the
   workflow) for 2h, so stage 2 reuses stage 1 probes instead of
   doubling Globalping usage past its ~250/hour unauthenticated limit.
   US delay alone kept many nodes unreachable from China (user filtered
   140+ of 186), so CN reachability is the deciding filter.
-- then a REAL download test through each CN-reachable candidate
-  (mihomo listener per node, 512KB from speed.cloudflare.com,
-  8s cap, batches of 24): keep only >= 50KB/s and >= 128KB fetched,
-  ranked by measured throughput. CN TCP handshake alone proves the
-  port is open, not that the proxy handshake/quota works -- that gap
-  is why most of the 189 kept on 2026-12-25 were dead for the user.
-  If download passes < 20 (test-env problem), fall back to CN ranking.
-- diversity cap: at most 5 kept nodes per /24 subnet (domain servers
+- diversity cap: at most 8 kept nodes per /24 subnet (domain servers
   key by registrable domain -- resolving them collapses all
   CDN-fronted nodes into a few anycast /24s; IPv6 by /64).
   2026-12-25 one provider's same-/24 ss batch flooded
   the kept list and none of it worked for the user, so ranking alone
   is not enough -- force spread across subnets. CN candidates are
-  pre-capped at 8 per /24 so the final 5-cap still has enough
-  distinct subnets to fill the keep target.
+  pre-capped at 8 per /24 as well.
 - anytls                           -> CN TCP check only
 - wireguard                        -> drop (UDP, untestable, user asked to remove 2026-12-24)
 - proxy mihomo cannot load         -> keep untested
@@ -62,7 +55,7 @@ def keep_count():
     try:
         return int(json.loads((BASE / "test-config.json").read_text())["keep"])
     except Exception:
-        return 200
+        return 300
 
 
 def v2_name(line):
@@ -190,108 +183,16 @@ def delay_test(proxies):
                         unsup.add(name)
             return out, unsup
 
-        # Two rounds, both must succeed: round 2 retests only round-1
-        # survivors (cheap) and kills one-lucky-pass dead nodes.
-        round1, unsupported = run_round(proxies)
-        survivors = [p for p in proxies if p["name"] in round1]
-        round2, _ = run_round(survivors)
-        delays = {n: max(round1[n], round2[n]) for n in round2}
-        return delays, unsupported, len(round1)
+        # Single round only (user 2026-12-25: just keep what connects,
+        # no double-test gate).
+        delays, unsupported = run_round(proxies)
+        return delays, unsupported, len(delays)
     finally:
         proc.terminate()
         try:
             proc.wait(timeout=5)
         except Exception:
             proc.kill()
-
-
-DL_URL = "https://speed.cloudflare.com/__down?bytes=524288"
-DL_MIN_BPS = 50_000      # 50 KB/s floor
-DL_MIN_BYTES = 131_072   # must actually fetch at least 128KB
-DL_TIMEOUT = 8           # seconds per node
-DL_BATCH = 24            # listeners (concurrent downloads) per mihomo
-
-
-def _free_port():
-    s = socket.socket(); s.bind(("127.0.0.1", 0))
-    port = s.getsockname()[1]; s.close()
-    return port
-
-
-def download_test(proxies):
-    """Real throughput test through each proxy. Returns {name: bytes/s}.
-
-    One mihomo per batch of DL_BATCH, each node bound to its own mixed
-    listener (listener `proxy:` field), downloads run concurrently.
-    Only nodes fetching >= DL_MIN_BYTES at >= DL_MIN_BPS are returned.
-    """
-    speeds = {}
-    for i in range(0, len(proxies), DL_BATCH):
-        batch = proxies[i:i + DL_BATCH]
-        ports = [_free_port() for _ in batch]
-        cfg = {"mixed-port": 0, "allow-lan": False, "mode": "global",
-               "log-level": "warning", "ipv6": False,
-               "external-controller": f"127.0.0.1:{_free_port()}",
-               "proxies": batch,
-               "listeners": [{"name": f"in{j}", "type": "mixed",
-                              "port": ports[j], "listen": "127.0.0.1",
-                              "proxy": p["name"]}
-                             for j, p in enumerate(batch)],
-               "rules": ["MATCH,DIRECT"]}
-        tmp = tempfile.mkdtemp(prefix="mihomo-dl-")
-        cfgp = pathlib.Path(tmp) / "config.yaml"
-        cfgp.write_text(yaml.safe_dump(cfg, allow_unicode=True,
-                                       sort_keys=False))
-        proc = subprocess.Popen([str(BASE / "mihomo"), "-d", tmp,
-                                 "-f", str(cfgp)],
-                                stdout=subprocess.DEVNULL,
-                                stderr=subprocess.DEVNULL)
-        try:
-            # wait until first listener accepts
-            deadline = time.time() + 10
-            while time.time() < deadline and proc.poll() is None:
-                try:
-                    socket.create_connection(("127.0.0.1", ports[0]),
-                                             timeout=1).close()
-                    break
-                except OSError:
-                    time.sleep(0.2)
-            if proc.poll() is not None:
-                continue
-
-            def fetch(item):
-                p, port = item
-                opener = urllib.request.build_opener(
-                    urllib.request.ProxyHandler(
-                        {"http": f"http://127.0.0.1:{port}",
-                         "https": f"http://127.0.0.1:{port}"}))
-                req = urllib.request.Request(
-                    DL_URL, headers={"User-Agent": "node-subs-test"})
-                start = time.time()
-                got = 0
-                try:
-                    with opener.open(req, timeout=DL_TIMEOUT) as r:
-                        while time.time() - start < DL_TIMEOUT:
-                            chunk = r.read(65536)
-                            if not chunk:
-                                break
-                            got += len(chunk)
-                except Exception:
-                    pass
-                elapsed = max(time.time() - start, 0.01)
-                return p["name"], got, got / elapsed
-
-            with concurrent.futures.ThreadPoolExecutor(DL_BATCH) as ex:
-                for name, got, bps in ex.map(fetch, zip(batch, ports)):
-                    if got >= DL_MIN_BYTES and bps >= DL_MIN_BPS:
-                        speeds[name] = int(bps)
-        finally:
-            proc.terminate()
-            try:
-                proc.wait(timeout=5)
-            except Exception:
-                proc.kill()
-    return speeds
 
 
 GP_API = "https://api.globalping.io/v1/measurements"
@@ -424,7 +325,7 @@ def main():
     testable = [p for p in proxies if p.get("type") not in UNTESTED_TYPES]
     untested = [p for p in proxies if p.get("type") in UNTESTED_TYPES]
 
-    delays, unsupported, delay_round1 = delay_test(testable)
+    delays, unsupported, delay_passed_count = delay_test(testable)
     passed = [p for p in testable if p["name"] in delays]
     passed.sort(key=lambda p: delays[p["name"]])
     passed_all = len(passed)
@@ -443,11 +344,11 @@ def main():
     # excluded from selection, cap is 900 (known-good from cache are
     # free; fresh probing capped at 240/run for the Globalping
     # unauthenticated ~250/hour limit). anytls is TCP too, CN-check it.
-    cand_cap = min(900, max(600, int(keep * 4.5)))
+    cand_cap = min(1200, max(600, int(keep * 4)))
     anytls = [p for p in untested if p.get("type") == "anytls"]
     # Diversity: resolve subnet keys once for everything that could be
     # kept, pre-cap CN candidates per /24 (so one provider batch cannot
-    # eat the whole probe budget), then cap the final keep at 5 per /24.
+    # eat the whole probe budget), then cap the final keep at 8 per /24.
     keys = subnet_keys(proxies)
     # Prefer candidates already known CN-reachable from the probe cache:
     # fresh probes are rate-limited (~250/hour), so spending the
@@ -469,16 +370,13 @@ def main():
                                    delays[p["name"]]))
     candidates, _ = diverse_take(ranked, cand_cap, keys,
                                  max_per=CAND_MAX_PER_SUBNET)
-    # Rescue known CN-reachable nodes that failed this run's delay
-    # double-test or the candidate diversity cap: cache held 192
-    # reachable server:ports on 2026-12-25 but only 95 reached the
-    # candidate list, while 240 fresh probes beyond the old top-450
-    # yielded 0 new reachable -- CN reachability is concentrated in
-    # the low-delay head, so expanding fresh probing does not help,
-    # but rescuing known-good nodes might. They still must pass the
-    # real download test below, so dead ones are filtered there.
+    # Rescue known CN-reachable nodes that passed delay but missed
+    # the candidate cap/diversity pre-cap: cache held 192 reachable
+    # server:ports on 2026-12-25 but only 95 reached the candidate
+    # list. Delay-failed nodes are NOT rescued -- keep condition is
+    # delay-passed once AND CN reachable.
     cand_names = {p["name"] for p in candidates}
-    rescue = [p for p in testable
+    rescue = [p for p in passed
               if p["name"] not in cand_names and cached_reachable(p)]
     candidates = candidates + rescue + [p for p in anytls
                                         if not cached_unreachable(p)]
@@ -487,25 +385,14 @@ def main():
     cn, probed, fresh_skipped = cn_tcp_ms_cached(candidates) \
         if candidates else ({}, 0, 0)
     cn_ok = [p for p in candidates if p["name"] in cn]
-    # Real download test on CN-reachable testable candidates (anytls
-    # stays CN-checked-only as before). Rank survivors by throughput.
-    dl_pool = [p for p in cn_ok if p.get("type") not in UNTESTED_TYPES]
-    speeds = download_test(dl_pool) if len(cn_ok) >= 20 else {}
-    dl_ok = [p for p in dl_pool if p["name"] in speeds]
-    dl_ok.sort(key=lambda p: -speeds[p["name"]])
-    if len(dl_ok) >= 20:
-        passed, counts = diverse_take(dl_ok, keep, keys)
-        # anytls kept only if CN-reachable (still download-untested)
-        rest_untested = [p for p in untested if p.get("type") != "anytls"
-                         or p["name"] in cn] \
-            + [p for p in testable if p["name"] in unsupported]
-    elif len(cn_ok) >= 20:
-        # Download test env problem (e.g. speed endpoint blocked):
-        # fall back to CN ranking rather than publish a tiny list.
+    if len(cn_ok) >= 20:
+        # Keep = delay passed once + CN TCP reachable, ranked by CN
+        # tcp ms, up to `keep`, at most MAX_PER_SUBNET per /24.
         cn_ok.sort(key=lambda p: cn[p["name"]])
         passed, counts = diverse_take(
             [p for p in cn_ok if p.get("type") not in UNTESTED_TYPES],
             keep, keys)
+        # anytls kept only if CN-reachable (existing untested rule)
         rest_untested = [p for p in untested if p.get("type") != "anytls"
                          or p["name"] in cn] \
             + [p for p in testable if p["name"] in unsupported]
@@ -526,8 +413,7 @@ def main():
                "cn_cached_unreachable_excluded": excluded_cached_null,
                "cn_rescued_cached_reachable": len(rescue),
                "cn_reachable": len(cn_ok),
-               "delay_round1": delay_round1,
-               "dl_tested": len(dl_pool), "dl_passed": len(dl_ok),
+               "delay_passed": delay_passed_count,
                "passed": len(passed),
                "untested_kept": len(kept_untested),
                "kept": len(kept),
