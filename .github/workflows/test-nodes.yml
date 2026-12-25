@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: [clash.yaml, v2.txt]
   workflow_dispatch:
+    inputs:
+      keep:
+        description: "Nodes to keep (blank = test-config.json)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -45,6 +50,8 @@ jobs:
         run: pip install --quiet pyyaml
 
       - name: Delay-test nodes and filter
+        env:
+          KEEP_NODES: ${{ inputs.keep }}
         run: python3 test_nodes.py
 
       - name: Commit filtered nodes
@@ -56,6 +63,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clash.yaml v2.txt
+          # CN probe cache: stage 2 reuses stage 1 probes (2h TTL)
+          [ -f cn-cache.json ] && git add cn-cache.json || true
           git commit -m "filter dead nodes by delay test [skip test]"
           # clash/v2 are pushed as two commits, so main may have moved
           git pull --rebase origin main || git rebase --abort
