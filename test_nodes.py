@@ -19,8 +19,13 @@ so the extra gates cost count without buying accuracy):
   pool 600 keep 150 (fast publish), stage 2 all deduped nodes (~6000,
   delay test at concurrency 60/timeout 3s) keep up to 300.
   CN probe results are cached in cn-cache.json (committed by the
-  workflow) for 2h, so stage 2 reuses stage 1 probes instead of
-  doubling Globalping usage past its ~250/hour unauthenticated limit.
+  workflow): unreachable for 2h, reachable for 24h (2026-12-25 the
+  2h reachable TTL expired the known-good pool between runs and
+  fresh probing beyond the low-delay head found ~0 new reachable,
+  collapsing keep 100 -> 52; reachable evidence is kept a day,
+  delay is still re-tested every run). Stage 2 reuses stage 1
+  probes instead of doubling Globalping usage past its ~250/hour
+  unauthenticated limit.
   US delay alone kept many nodes unreachable from China (user filtered
   140+ of 186), so CN reachability is the deciding filter.
 - diversity cap: at most 8 kept nodes per /24 subnet (domain servers
@@ -277,7 +282,8 @@ def load_cn_cache():
 
 
 def cn_tcp_ms_cached(proxies, max_fresh=240):
-    """cn_tcp_ms with a 2h on-disk cache keyed by server:port.
+    """cn_tcp_ms with an on-disk cache keyed by server:port
+    (reachable 24h, unreachable 2h).
 
     Stage 2's pool is a superset of stage 1's, so most candidates were
     already probed minutes earlier; reusing those (reachable or not)
@@ -296,9 +302,11 @@ def cn_tcp_ms_cached(proxies, max_fresh=240):
     got, todo = {}, []
     for p in proxies:
         ent = cache.get(key(p))
-        if ent and now - ent.get("ts", 0) < 7200:
-            if ent.get("ms") is not None:
-                got[p["name"]] = ent["ms"]
+        age = now - ent.get("ts", 0) if ent else None
+        if ent and ent.get("ms") is not None and age < 86400:
+            got[p["name"]] = ent["ms"]
+        elif ent and ent.get("ms") is None and age < 7200:
+            pass  # recently unreachable: excluded, do not re-probe yet
         else:
             todo.append(p)
     fresh_skipped = max(0, len(todo) - max_fresh)
@@ -358,7 +366,11 @@ def main():
     now = time.time()
     def cache_ent(p):
         ent = cache.get(f"{p['server']}:{p['port']}")
-        return ent if ent and now - ent.get("ts", 0) < 7200 else None
+        if not ent:
+            return None
+        age = now - ent.get("ts", 0)
+        ttl = 86400 if ent.get("ms") is not None else 7200
+        return ent if age < ttl else None
     def cached_reachable(p):
         ent = cache_ent(p)
         return bool(ent and ent.get("ms") is not None)
