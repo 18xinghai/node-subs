@@ -57,6 +57,11 @@ so the extra gates cost count without buying accuracy):
   Exempt from the pre-publish TCP re-probe for the same reason.)
 - proxy mihomo cannot load         -> keep untested
 - everything else                  -> drop
+- pinned.txt (repo root, user-supplied 2026-12-26, 30 vless):
+  appended AFTER all filtering/re-probe, untested and unfiltered,
+  deduped against the kept list (same type+server+port+credential
+  already kept is not duplicated). Present in both clash.yaml and
+  v2.txt every run, both stages.
 Guards: if kept < 20, or if every tested node fails (environment problem),
 exit non-zero without touching the files.
 """
@@ -292,6 +297,89 @@ def cn_tcp_ms(proxies, limit_each=1):
     return out, failed
 
 
+def _pinned_key(p):
+    return (p.get("type"), str(p.get("server") or "").lower(),
+            int(p.get("port") or 0),
+            str(p.get("uuid") or p.get("password") or ""))
+
+
+def load_pinned(kept):
+    """Parse pinned.txt share URIs into clash proxy dicts.
+
+    Returns (proxies, v2_lines): nodes not already in `kept`
+    (deduped by type+server+port+credential, and within pinned.txt
+    itself), with names made unique against kept names; v2_lines are
+    the original URIs with the fragment rewritten to the final name
+    so clash/v2 names match. Unparseable lines are skipped.
+    """
+    path = BASE / "pinned.txt"
+    if not path.exists():
+        return [], []
+    seen = {_pinned_key(p) for p in kept}
+    names = {p["name"] for p in kept}
+    out, v2_lines = [], []
+    for i, line in enumerate(path.read_text(errors="ignore").splitlines(), 1):
+        line = line.strip()
+        if "://" not in line:
+            continue
+        proto = line.split("://")[0].lower()
+        u = urllib.parse.urlparse(line)
+        try:
+            port = u.port
+        except ValueError:
+            continue
+        if not u.hostname or not port:
+            continue
+        q = dict(urllib.parse.parse_qsl(u.query))
+        user = urllib.parse.unquote(u.username or "")
+        name = urllib.parse.unquote(u.fragment or "") or f"pinned-{i}"
+        if proto == "vless":
+            e = {"name": name, "type": "vless", "server": u.hostname,
+                 "port": port, "uuid": user,
+                 "network": q.get("type", "tcp"),
+                 "tls": q.get("security") in ("tls", "reality")}
+            if q.get("sni"):
+                e["servername"] = q["sni"]
+            if q.get("flow"):
+                e["flow"] = q["flow"]
+            if q.get("security") == "reality":
+                e["reality-opts"] = {"public-key": q.get("pbk", ""),
+                                     "short-id": q.get("sid", "")}
+            if q.get("fp"):
+                e["client-fingerprint"] = q["fp"]
+            if e["network"] == "ws":
+                e["ws-opts"] = {"path": q.get("path", "/"),
+                                "headers": {"Host": q.get("host", "")}}
+            if e["network"] == "grpc":
+                e["grpc-opts"] = {
+                    "grpc-service-name": q.get("serviceName", "")}
+        elif proto == "trojan":
+            e = {"name": name, "type": "trojan", "server": u.hostname,
+                 "port": port, "password": user}
+            if q.get("sni"):
+                e["sni"] = q["sni"]
+        elif proto == "anytls":
+            e = {"name": name, "type": "anytls", "server": u.hostname,
+                 "port": port, "password": user}
+            if q.get("sni"):
+                e["sni"] = q["sni"]
+        else:
+            continue  # pinned.txt currently holds vless only
+        key = _pinned_key(e)
+        if key in seen:
+            continue
+        seen.add(key)
+        base, j = name, 2
+        while name in names:
+            name = f"{base} #{j}"; j += 1
+        names.add(name)
+        e["name"] = name
+        out.append(e)
+        v2_lines.append(urllib.parse.urlunparse(
+            u._replace(fragment=urllib.parse.quote(name))))
+    return out, v2_lines
+
+
 def load_cn_cache():
     try:
         return json.loads((BASE / "cn-cache.json").read_text())
@@ -495,7 +583,16 @@ def main():
         except Exception:
             pass
 
+    # Pinned nodes: appended untested/unfiltered (user-supplied,
+    # 2026-12-26), deduped against the filtered keep.
+    pinned, pinned_v2 = load_pinned(kept)
+    kept = kept + pinned
+    if pinned:
+        counts = Counter(keys.get(p["name"],
+                                  f"host:{p.get('server')}") for p in kept)
+
     summary = {"keep_target": keep, "before": len(proxies),
+               "pinned_added": len(pinned),
                "kept_before_reprobe": kept_before_reprobe,
                "reprobe_probed": reprobe_probed,
                "reprobe_removed": reprobe_removed,
@@ -540,7 +637,7 @@ def main():
         line = line.strip()
         if "://" in line:
             by_name.setdefault(v2_name(line), line)
-    v2_lines = [by_name[n] for n in names if n in by_name]
+    v2_lines = [by_name[n] for n in names if n in by_name] + pinned_v2
     if len(v2_lines) < 20:
         print(json.dumps({**summary, "error": "v2_match_too_few",
                           "v2_kept": len(v2_lines)}))
