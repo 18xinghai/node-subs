@@ -11,13 +11,17 @@ kept only ~100 nodes and still only ~30 worked on the user's line,
 so the extra gates cost count without buying accuracy):
 - delay test ONCE (< 3000ms), then China-side TCP check via
   Globalping CN probes (itdog.cn POST is 405 from non-CN IPs, verified
-  2026-12-24; check-host has no CN nodes). Keep = delay passed once
-  AND CN TCP reachable, up to N, ranked by CN tcp ms.
+  2026-12-24; check-host has no CN nodes). Keep = delay passed once,
+  up to N: CN TCP reachable first (ranked by CN tcp ms), then the
+  remaining delay-passed nodes (CN unreachable/unknown, ranked by
+  delay) fill the rest -- user 2026-12-26: their phone found 200+
+  usable in the raw ~6000 pool but only 104 in our CN-filtered 215,
+  so CN reachability is a ranking signal now, not a hard gate.
   N comes from $KEEP_NODES, else test-config.json {"keep": N} in the
   repo (push_subs.py --keep writes/pushes it before clash/v2, so each
-  push filters to its own N), else 300. Two-stage updates: stage 1
+  push filters to its own N), else 600. Two-stage updates: stage 1
   pool 600 keep 150 (fast publish), stage 2 all deduped nodes (~6000,
-  delay test at concurrency 60/timeout 3s) keep up to 300.
+  delay test at concurrency 60/timeout 3s) keep up to 600.
   CN probe results are cached in cn-cache.json (committed by the
   workflow): unreachable for 2h, reachable for 24h (2026-12-25 the
   2h reachable TTL expired the known-good pool between runs and
@@ -27,7 +31,9 @@ so the extra gates cost count without buying accuracy):
   probes instead of doubling Globalping usage past its ~250/hour
   unauthenticated limit.
   US delay alone kept many nodes unreachable from China (user filtered
-  140+ of 186), so CN reachability is the deciding filter.
+  140+ of 186), so CN-reachable nodes rank first; but hard-gating on
+  CN probes also false-killed half the user's usable nodes (above),
+  hence the two-tier keep.
 - diversity cap: at most 8 kept nodes per /24 subnet (domain servers
   key by registrable domain -- resolving them collapses all
   CDN-fronted nodes into a few anycast /24s; IPv6 by /64).
@@ -35,10 +41,12 @@ so the extra gates cost count without buying accuracy):
   the kept list and none of it worked for the user, so ranking alone
   is not enough -- force spread across subnets. CN candidates are
   pre-capped at 8 per /24 as well.
-- pre-publish re-probe (2026-12-25): the final kept list is re-probed
-  fresh with 1 Globalping CN probe per node (deduped by server:port)
-  right before writing clash.yaml/v2.txt, and nodes whose re-probe
-  TCP does not connect are dropped -- anytls included. The main CN
+- pre-publish re-probe (2026-12-25): CN-reachable-tier kept nodes
+  are re-probed fresh with 1 Globalping CN probe per node (deduped
+  by server:port) right before writing clash.yaml/v2.txt, and nodes
+  whose re-probe TCP does not connect are dropped -- anytls included.
+  The delay-only second tier is exempt (it is kept precisely because
+  CN probes miss nodes that work on the user's line). The main CN
   check may rest on cache up to 24h old, so a node can pass on stale
   evidence and already be dead for the user (~127 kept, ~34 usable);
   the re-probe is the last fresh check. Submission failures (e.g.
@@ -83,7 +91,7 @@ def keep_count():
     try:
         return int(json.loads((BASE / "test-config.json").read_text())["keep"])
     except Exception:
-        return 300
+        return 600
 
 
 def v2_name(line):
@@ -512,22 +520,23 @@ def main():
                                                  max_fresh=100) \
         if candidates else ({}, 0, 0)
     cn_ok = [p for p in candidates if p["name"] in cn]
-    if len(cn_ok) >= 20:
-        # Keep = delay passed once + CN TCP reachable, ranked by CN
-        # tcp ms, up to `keep`, at most MAX_PER_SUBNET per /24.
-        cn_ok.sort(key=lambda p: cn[p["name"]])
-        passed, counts = diverse_take(
-            [p for p in cn_ok if p.get("type") not in UNTESTED_TYPES],
-            keep, keys)
-        # anytls kept only if CN-reachable (existing untested rule)
-        rest_untested = [p for p in untested if p.get("type") != "anytls"
-                         or p["name"] in cn] \
-            + [p for p in testable if p["name"] in unsupported]
-    else:
-        # Globalping unavailable/rate-limited: fall back to delay ranking
-        passed, counts = diverse_take(passed, keep, keys)
-        rest_untested = untested \
-            + [p for p in testable if p["name"] in unsupported]
+    # Two-tier keep (user 2026-12-26, keep cap 600): tier 1 = delay
+    # passed + CN TCP reachable, ranked by CN tcp ms; tier 2 = the
+    # remaining delay-passed nodes (CN unreachable or never probed),
+    # ranked by delay, filling up to `keep`. CN reachability ranks,
+    # it no longer gates -- hard gating false-killed ~half the nodes
+    # usable on the user's line. Both tiers share the /24 cap.
+    cn_ok.sort(key=lambda p: cn[p["name"]])
+    tier1 = [p for p in cn_ok if p.get("type") not in UNTESTED_TYPES]
+    tier1_names = {p["name"] for p in tier1}
+    tier2 = [p for p in passed if p["name"] not in tier1_names]
+    passed, counts = diverse_take(tier1 + tier2, keep, keys)
+    cn_tier_kept = sum(1 for p in passed if p["name"] in tier1_names)
+    # anytls kept only if CN-reachable (existing untested rule);
+    # wireguard + mihomo-unsupported kept untested on top.
+    rest_untested = [p for p in untested if p.get("type") != "anytls"
+                     or p["name"] in cn] \
+        + [p for p in testable if p["name"] in unsupported]
     # Untested nodes share the same per-/24 cap as the tested keep.
     kept_untested, counts = diverse_take(rest_untested, len(rest_untested),
                                          keys, counts=counts)
@@ -549,6 +558,8 @@ def main():
         for p in kept:
             if p.get("type") == "wireguard":
                 continue  # UDP: kept untested, no TCP re-probe, no cache entry
+            if p["name"] not in tier1_names and p["name"] not in cn:
+                continue  # delay-only tier 2: exempt, CN probe misses these
             uniq.setdefault(f"{p['server']}:{p['port']}", p)
         endpoints = list(uniq.values())
         fresh, submit_failed = cn_tcp_ms(endpoints, limit_each=1)
@@ -560,7 +571,8 @@ def main():
         survivors = []
         for p in kept:
             k = f"{p['server']}:{p['port']}"
-            if p.get("type") == "wireguard" or k in ok_keys or k in failed_keys:
+            if (p.get("type") == "wireguard" or k not in uniq
+                    or k in ok_keys or k in failed_keys):
                 survivors.append(p)
             else:
                 reprobe_removed += 1
@@ -603,6 +615,7 @@ def main():
                "cn_cached_unreachable_excluded": excluded_cached_null,
                "cn_rescued_cached_reachable": len(rescue),
                "cn_reachable": len(cn_ok),
+               "cn_tier_kept": cn_tier_kept,
                "delay_passed": delay_passed_count,
                "passed": len(passed),
                "untested_kept": len(kept_untested),
