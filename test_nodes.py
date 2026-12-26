@@ -51,7 +51,10 @@ so the extra gates cost count without buying accuracy):
   dropped them, so the user's v2 subscription showed only ~50 nodes.
   Excluding http from the keep entirely gives those slots to
   protocols the user's v2 client can actually use.)
-- wireguard                        -> drop (UDP, untestable, user asked to remove 2026-12-24)
+- wireguard                        -> keep untested (UDP, cannot delay
+  or CN-TCP test; user first said drop then immediately reversed on
+  2026-12-24 because some WireGuard nodes show latency on their line.
+  Exempt from the pre-publish TCP re-probe for the same reason.)
 - proxy mihomo cannot load         -> keep untested
 - everything else                  -> drop
 Guards: if kept < 20, or if every tested node fails (environment problem),
@@ -64,8 +67,8 @@ from collections import Counter
 import yaml
 
 BASE = pathlib.Path(__file__).parent
-UNTESTED_TYPES = {"anytls"}
-DROP_TYPES = {"wireguard", "http", "https"}
+UNTESTED_TYPES = {"anytls", "wireguard"}
+DROP_TYPES = {"http", "https"}
 TEST_URL = "http://www.gstatic.com/generate_204"
 
 
@@ -443,7 +446,9 @@ def main():
     kept = passed + kept_untested
 
     # Pre-publish re-probe: fresh 1 CN probe per kept node (anytls and
-    # untested included), drop nodes whose TCP does not connect now.
+    # untested included, wireguard exempt -- UDP has no TCP to probe
+    # and a TCP failure would say nothing about it), drop nodes whose
+    # TCP does not connect now.
     # The main CN check can be cache evidence up to 24h old; this is
     # the last fresh gate before publishing. Deduped by server:port so
     # nodes sharing an endpoint cost one probe. Submission failures
@@ -454,6 +459,8 @@ def main():
         passed_names = {p["name"] for p in passed}
         uniq = {}
         for p in kept:
+            if p.get("type") == "wireguard":
+                continue  # UDP: kept untested, no TCP re-probe, no cache entry
             uniq.setdefault(f"{p['server']}:{p['port']}", p)
         endpoints = list(uniq.values())
         fresh, submit_failed = cn_tcp_ms(endpoints, limit_each=1)
@@ -465,7 +472,7 @@ def main():
         survivors = []
         for p in kept:
             k = f"{p['server']}:{p['port']}"
-            if k in ok_keys or k in failed_keys:
+            if p.get("type") == "wireguard" or k in ok_keys or k in failed_keys:
                 survivors.append(p)
             else:
                 reprobe_removed += 1
