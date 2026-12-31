@@ -3876,7 +3876,7 @@ proxies:
   network: tcp
   tls: true
   servername: prem.pythoncdn.com
-  flow: xtls-rprx-vision-udp443-udp443
+  flow: xtls-rprx-vision-udp443
   client-fingerprint: chrome
 - name: '防范境外势力渗透 #7'
   type: vmess
@@ -4204,19 +4204,19 @@ proxies:
   cipher: auto
   network: tcp
   tls: false
-- name: 🇺🇸 US 美国 🇫🇷 FR 法国
+- name: 🇺🇸 US 美国 🇫🇮 FI 芬兰
   type: vless
-  server: 199.232.78.170
+  server: a2.arshia-nova.ir
   port: 443
-  uuid: XpnTeam-17
+  uuid: 1fac5e18-2ca8-4626-c299-1f3f21c6b55e
   network: ws
   tls: true
   servername: ssl.fastly.com
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   ws-opts:
     path: /
     headers:
-      Host: Appxdn.global.ssl.fastly.net
+      Host: c12.com
 - name: 美国 加州 09
   type: hysteria
   server: 137.175.82.43
@@ -4353,19 +4353,16 @@ proxies:
   port: 48295
   password: 5wnfo81jw35128k0
   sni: 31.76.27.151
-- name: 🇺🇸 US 美国 🇫🇮 FI 芬兰
+- name: '🇩🇪 DE 德国 #4'
   type: vless
-  server: a2.arshia-nova.ir
+  server: 45.95.96.236
   port: 443
-  uuid: 1fac5e18-2ca8-4626-c299-1f3f21c6b55e
-  network: ws
+  uuid: c5694dc5-39fd-4a92-8430-3837baa522a3
+  network: tcp
   tls: true
-  servername: ssl.fastly.com
+  servername: gesmankos.sadiepinki.com
+  flow: xtls-rprx-vision
   client-fingerprint: firefox
-  ws-opts:
-    path: /
-    headers:
-      Host: c12.com
 - name: 美国 加州 10
   type: hysteria
   server: 137.175.82.41
@@ -4502,16 +4499,19 @@ proxies:
   port: 443
   password: qQe1z5kU8kN6SlKnDt9Ru3Qp
   sni: vk.com
-- name: '🇩🇪 DE 德国 #4'
+- name: 🇵🇱 PL 波兰
   type: vless
-  server: 45.95.96.236
+  server: 103.167.234.26
   port: 443
-  uuid: c5694dc5-39fd-4a92-8430-3837baa522a3
-  network: tcp
+  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+  network: ws
   tls: true
-  servername: gesmankos.sadiepinki.com
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
+  servername: shuma.ccwu.cc
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: shuma.ccwu.cc
 - name: 加拿大 安大略 01
   type: vless
   server: columbia.edu
@@ -4669,19 +4669,17 @@ proxies:
   port: 42848
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   sni: 91.211.27.231
-- name: 🇵🇱 PL 波兰
+- name: '🇺🇸 US 美国 #4'
   type: vless
-  server: 103.167.234.26
-  port: 443
-  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+  server: 66.33.22.219
+  port: 27534
+  uuid: 55333b48-43d2-40f5-99ef-982046bdf437
   network: ws
-  tls: true
-  servername: shuma.ccwu.cc
-  client-fingerprint: chrome
+  tls: false
   ws-opts:
     path: /
     headers:
-      Host: shuma.ccwu.cc
+      Host: ''
 - name: 美国 新泽西州 03
   type: vless
   server: 172.67.75.172
@@ -4845,17 +4843,19 @@ proxies:
   port: 443
   password: '1798449136'
   sni: us3.lumacache.com
-- name: '🇺🇸 US 美国 #4'
+- name: 🇭🇰 HK 中国香港 🇸🇬 SG 新加坡
   type: vless
-  server: 66.33.22.219
-  port: 27534
-  uuid: 55333b48-43d2-40f5-99ef-982046bdf437
+  server: 103.143.81.178
+  port: 443
+  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
   network: ws
-  tls: false
+  tls: true
+  servername: shuma.ccwu.cc
+  client-fingerprint: chrome
   ws-opts:
     path: /
     headers:
-      Host: ''
+      Host: shuma.ccwu.cc
 - name: 美国 加州 12
   type: hysteria
   server: 204.202.24.20
@@ -5007,19 +5007,19 @@ proxies:
   port: 443
   password: '1798670539'
   sni: kz2.lumacache.com
-- name: 🇭🇰 HK 中国香港 🇸🇬 SG 新加坡
+- name: 🇦🇺 AU 澳大利亚 🇫🇮 FI 芬兰
   type: vless
-  server: 103.143.81.178
+  server: 202.166.187.132
   port: 443
-  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+  uuid: 8be20011-59b1-4118-91ed-83e8e6b662cd
   network: ws
   tls: true
-  servername: shuma.ccwu.cc
+  servername: f.yoptybla.ru
   client-fingerprint: chrome
   ws-opts:
     path: /
     headers:
-      Host: shuma.ccwu.cc
+      Host: f.yoptybla.ru
 - name: 美国 加州 13
   type: hysteria
   server: 137.175.82.41
@@ -5147,19 +5147,19 @@ proxies:
   port: 443
   password: 2c366360-0333-4738-9423-6d5b378e3594
   sni: iosapps.itunes.apple.com
-- name: 🇦🇺 AU 澳大利亚 🇫🇮 FI 芬兰
+- name: 🇯🇵 JP 日本
   type: vless
-  server: 202.166.187.132
+  server: 35.72.179.15
   port: 443
-  uuid: 8be20011-59b1-4118-91ed-83e8e6b662cd
+  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
   network: ws
   tls: true
-  servername: f.yoptybla.ru
+  servername: shuma.ccwu.cc
   client-fingerprint: chrome
   ws-opts:
     path: /
     headers:
-      Host: f.yoptybla.ru
+      Host: shuma.ccwu.cc
 - name: 美国 加州 15
   type: hysteria
   server: 38.6.222.131
@@ -5311,10 +5311,10 @@ proxies:
   port: 37447
   password: 4e6e5846-ba8a-4282-8ba4-83f7512ea07a
   sni: sin.wolfrzb.com
-- name: 🇯🇵 JP 日本
+- name: 🇹🇷 TR 土耳其 🇳🇱 NL 荷兰
   type: vless
-  server: 35.72.179.15
-  port: 443
+  server: 104.143.204.23
+  port: 8443
   uuid: c18b978e-1c4e-415c-8bea-07942b563a64
   network: ws
   tls: true
@@ -5466,19 +5466,19 @@ proxies:
   port: 27822
   password: 55sr4jfcmwvaddh4
   sni: dl.shayanshopsoftnew.ir
-- name: 🇹🇷 TR 土耳其 🇳🇱 NL 荷兰
+- name: '🇺🇸 US 美国 #5'
   type: vless
-  server: 104.143.204.23
-  port: 8443
-  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+  server: 104.21.78.105
+  port: 443
+  uuid: a1a6a3be-2bf9-46a2-bc24-328306e49ab7
   network: ws
   tls: true
-  servername: shuma.ccwu.cc
+  servername: 6-m17.KUWaiT.kdNs.fR
   client-fingerprint: chrome
   ws-opts:
-    path: /
+    path: /fVs1qv0xm8dxmnwuaPwokxgY4XlP
     headers:
-      Host: shuma.ccwu.cc
+      Host: 6-M17.kuwAit.kDns.Fr
 - name: 美国 新泽西州 04
   type: vmess
   server: copies-prevent-corporate-matt.trycloudflare.com
@@ -5610,19 +5610,15 @@ proxies:
   port: 443
   password: 6aab8efdf13945829ae3699c342be406
   sni: fiproxy1.lockdwn.com
-- name: '🇺🇸 US 美国 #5'
-  type: vless
-  server: 104.21.78.105
-  port: 443
-  uuid: a1a6a3be-2bf9-46a2-bc24-328306e49ab7
-  network: ws
-  tls: true
-  servername: 6-m17.KUWaiT.kdNs.fR
-  client-fingerprint: chrome
-  ws-opts:
-    path: /fVs1qv0xm8dxmnwuaPwokxgY4XlP
-    headers:
-      Host: 6-M17.kuwAit.kDns.Fr
+- name: 🇨🇳 CN 中国
+  type: vmess
+  server: 112.132.215.108
+  port: 50002
+  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+  alterId: 64
+  cipher: auto
+  network: tcp
+  tls: false
 - name: 法国 法兰西岛 02
   type: hysteria
   server: 62.210.70.191
@@ -5743,15 +5739,19 @@ proxies:
   port: 30000
   password: 71rv8razg7dylovi
   sni: dash.mahdighofran.xyz
-- name: 🇨🇳 CN 中国
-  type: vmess
-  server: 112.132.215.108
-  port: 50002
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
-  alterId: 64
-  cipher: auto
-  network: tcp
-  tls: false
+- name: 🇭🇰 HK 中国香港
+  type: vless
+  server: 103.101.0.73
+  port: 443
+  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
+  network: ws
+  tls: true
+  servername: shuma.ccwu.cc
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: shuma.ccwu.cc
 - name: 美国 加州 17
   type: hysteria
   server: 137.175.82.41
@@ -5864,9 +5864,9 @@ proxies:
   port: 8444
   password: AJ02ZEa6nTedX4HpVsdk
   sni: www.lovelive-anime.jp
-- name: 🇭🇰 HK 中国香港
+- name: 🇲🇩 MD 摩尔多瓦
   type: vless
-  server: 103.101.0.73
+  server: 185.153.198.86
   port: 443
   uuid: c18b978e-1c4e-415c-8bea-07942b563a64
   network: ws
@@ -5993,19 +5993,6 @@ proxies:
   port: 8443
   password: KevinZakarian
   sni: 179.61.132.96
-- name: 🇲🇩 MD 摩尔多瓦
-  type: vless
-  server: 185.153.198.86
-  port: 443
-  uuid: c18b978e-1c4e-415c-8bea-07942b563a64
-  network: ws
-  tls: true
-  servername: shuma.ccwu.cc
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: shuma.ccwu.cc
 - name: 美国 哥伦比亚特区 01
   type: vmess
   server: 188.114.99.137
@@ -6034,7 +6021,7 @@ proxies:
     path: /ad80f8ec-4861-11f0-a948-6a75f667b472?ed=2048
     headers:
       Host: ad80f8ec-4861-11f0-a948-6a75f667b472.ShomaParvazRoYadetonNist-BypassIsHere.lat
-- name: HTTPS 571
+- name: HTTPS 570
   type: http
   server: 167.88.60.242
   port: 443
@@ -6153,7 +6140,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: HTTPS 582
+- name: HTTPS 581
   type: http
   server: 06h5j1dp1r0fut5csato7vtsfa1i21qvepb58bbuomp1pb8thdkdpmkjuo.by-us-fmt-5-edge-4.bringyour.com
   port: 7173
@@ -6276,7 +6263,7 @@ proxies:
   cipher: auto
   network: tcp
   tls: false
-- name: HTTPS 593
+- name: HTTPS 592
   type: http
   server: 149.34.248.65
   port: 443
@@ -6363,6 +6350,20 @@ proxies:
     path: /items/downloads
     headers:
       Host: vp21.1145678.xyz
+- name: 🇫🇷 法国 02
+  type: vmess
+  server: 141.95.126.134
+  port: 443
+  uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  servername: jamekk.org
+  ws-opts:
+    path: linkvws
+    headers:
+      Host: jamekk.org
 - name: 'US美国 米贝 #31'
   type: wireguard
   server: 8.6.112.100
@@ -6830,7 +6831,7 @@ proxy-groups:
   - 🇸🇬 新加坡 11
   - '🇺🇸 美国 01 #2'
   - '防范境外势力渗透 #9'
-  - 🇺🇸 US 美国 🇫🇷 FR 法国
+  - 🇺🇸 US 美国 🇫🇮 FI 芬兰
   - 美国 加州 09
   - HK
   - 🇹🇼 台湾2
@@ -6846,7 +6847,7 @@ proxy-groups:
   - 🇸🇬 新加坡 13
   - '🇺🇸 美国 02 #2'
   - vpnbaz
-  - 🇺🇸 US 美国 🇫🇮 FI 芬兰
+  - '🇩🇪 DE 德国 #4'
   - 美国 加州 10
   - 未知8
   - 新加坡
@@ -6862,7 +6863,7 @@ proxy-groups:
   - 🇸🇬 新加坡 14
   - '🇺🇸 美国 03 #2'
   - 🇺🇸139909 ⚡️ S
-  - '🇩🇪 DE 德国 #4'
+  - 🇵🇱 PL 波兰
   - 加拿大 安大略 01
   - 未知9
   - 美国5
@@ -6878,7 +6879,7 @@ proxy-groups:
   - 🇸🇬 新加坡 16
   - 🇹🇼 台湾 01
   - '#2'
-  - 🇵🇱 PL 波兰
+  - '🇺🇸 US 美国 #4'
   - 美国 新泽西州 03
   - 未知10
   - 日本6
@@ -6894,7 +6895,7 @@ proxy-groups:
   - 🇸🇬 新加坡 17
   - 🇹🇼 台湾 02
   - 🇺🇸
-  - '🇺🇸 US 美国 #4'
+  - 🇭🇰 HK 中国香港 🇸🇬 SG 新加坡
   - 美国 加州 12
   - 未知11
   - 德国2
@@ -6910,7 +6911,7 @@ proxy-groups:
   - 🇸🇬 新加坡 18
   - 🇹🇼 台湾 03
   - 🇰🇿
-  - 🇭🇰 HK 中国香港 🇸🇬 SG 新加坡
+  - 🇦🇺 AU 澳大利亚 🇫🇮 FI 芬兰
   - 美国 加州 13
   - 未知12
   - 🇩🇪DE 5 1.4MB s
@@ -6925,7 +6926,7 @@ proxy-groups:
   - 🇸🇬 新加坡 19
   - 🇰🇷 韩国 02
   - 🚹97
-  - 🇦🇺 AU 澳大利亚 🇫🇮 FI 芬兰
+  - 🇯🇵 JP 日本
   - 美国 加州 15
   - US2
   - HTTPS 488
@@ -6940,7 +6941,7 @@ proxy-groups:
   - 🇸🇬 新加坡 20
   - 🇦🇺 澳大利亚 01
   - '#3'
-  - 🇯🇵 JP 日本
+  - 🇹🇷 TR 土耳其 🇳🇱 NL 荷兰
   - 美国 加州 16
   - 未知13
   - HTTPS 503
@@ -6955,7 +6956,7 @@ proxy-groups:
   - 🇸🇬 新加坡 21
   - 🇦🇺 澳大利亚 02
   - ⚜️Join tik7net vp
-  - 🇹🇷 TR 土耳其 🇳🇱 NL 荷兰
+  - '🇺🇸 US 美国 #5'
   - 美国 新泽西州 04
   - US3
   - HTTPS 518
@@ -6969,7 +6970,7 @@ proxy-groups:
   - 🇸🇬 新加坡 22
   - 🇦🇺 澳大利亚 03
   - HYSTERIA2 528
-  - '🇺🇸 US 美国 #5'
+  - 🇨🇳 CN 中国
   - 法国 法兰西岛 02
   - 未知14
   - HTTPS 532
@@ -6982,7 +6983,7 @@ proxy-groups:
   - 🇸🇬 新加坡 24
   - 🇨🇦 加拿大 01
   - HYSTERIA2 541
-  - 🇨🇳 CN 中国
+  - 🇭🇰 HK 中国香港
   - 美国 加州 17
   - 未知15
   - HTTPS 545
@@ -6995,7 +6996,7 @@ proxy-groups:
   - 🇸🇬 新加坡 25
   - 🇨🇦 加拿大 02
   - 🚹100
-  - 🇭🇰 HK 中国香港
+  - 🇲🇩 MD 摩尔多瓦
   - 美国 新泽西州 05
   - 未知16
   - HTTPS 558
@@ -7008,10 +7009,9 @@ proxy-groups:
   - 🇸🇬 新加坡 26
   - 🇨🇦 加拿大 03
   - 🩵 🩷
-  - 🇲🇩 MD 摩尔多瓦
   - 美国 哥伦比亚特区 01
   - 未知17
-  - HTTPS 571
+  - HTTPS 570
   - '🇹🇼 台湾 01 #2'
   - US HTTP 09
   - 美国 017
@@ -7022,7 +7022,7 @@ proxy-groups:
   - 🇩🇪 德国 01
   - 'vpnbaz #1'
   - 未知18
-  - HTTPS 582
+  - HTTPS 581
   - '🇹🇼 台湾 02 #2'
   - US HTTP 12
   - 美国 018
@@ -7033,7 +7033,7 @@ proxy-groups:
   - 🇫🇷 法国 01
   - ViP ⚡
   - 未知19
-  - HTTPS 593
+  - HTTPS 592
   - '🇹🇼 台湾 03 #2'
   - US HTTP 14
   - 其他 011
@@ -7041,6 +7041,7 @@ proxy-groups:
   - '🇳🇱 荷兰 NLD #2'
   - 🇨🇭CH瑞士丨yoyapai com
   - 🇸🇬 新加坡 29
+  - 🇫🇷 法国 02
   - 'US美国 米贝 #31'
   - 'US美国 米贝 #32'
   - 'US美国 米贝 #33'
@@ -7441,7 +7442,7 @@ proxy-groups:
   - 🇸🇬 新加坡 11
   - '🇺🇸 美国 01 #2'
   - '防范境外势力渗透 #9'
-  - 🇺🇸 US 美国 🇫🇷 FR 法国
+  - 🇺🇸 US 美国 🇫🇮 FI 芬兰
   - 美国 加州 09
   - HK
   - 🇹🇼 台湾2
@@ -7457,7 +7458,7 @@ proxy-groups:
   - 🇸🇬 新加坡 13
   - '🇺🇸 美国 02 #2'
   - vpnbaz
-  - 🇺🇸 US 美国 🇫🇮 FI 芬兰
+  - '🇩🇪 DE 德国 #4'
   - 美国 加州 10
   - 未知8
   - 新加坡
@@ -7473,7 +7474,7 @@ proxy-groups:
   - 🇸🇬 新加坡 14
   - '🇺🇸 美国 03 #2'
   - 🇺🇸139909 ⚡️ S
-  - '🇩🇪 DE 德国 #4'
+  - 🇵🇱 PL 波兰
   - 加拿大 安大略 01
   - 未知9
   - 美国5
@@ -7489,7 +7490,7 @@ proxy-groups:
   - 🇸🇬 新加坡 16
   - 🇹🇼 台湾 01
   - '#2'
-  - 🇵🇱 PL 波兰
+  - '🇺🇸 US 美国 #4'
   - 美国 新泽西州 03
   - 未知10
   - 日本6
@@ -7505,7 +7506,7 @@ proxy-groups:
   - 🇸🇬 新加坡 17
   - 🇹🇼 台湾 02
   - 🇺🇸
-  - '🇺🇸 US 美国 #4'
+  - 🇭🇰 HK 中国香港 🇸🇬 SG 新加坡
   - 美国 加州 12
   - 未知11
   - 德国2
@@ -7521,7 +7522,7 @@ proxy-groups:
   - 🇸🇬 新加坡 18
   - 🇹🇼 台湾 03
   - 🇰🇿
-  - 🇭🇰 HK 中国香港 🇸🇬 SG 新加坡
+  - 🇦🇺 AU 澳大利亚 🇫🇮 FI 芬兰
   - 美国 加州 13
   - 未知12
   - 🇩🇪DE 5 1.4MB s
@@ -7536,7 +7537,7 @@ proxy-groups:
   - 🇸🇬 新加坡 19
   - 🇰🇷 韩国 02
   - 🚹97
-  - 🇦🇺 AU 澳大利亚 🇫🇮 FI 芬兰
+  - 🇯🇵 JP 日本
   - 美国 加州 15
   - US2
   - HTTPS 488
@@ -7551,7 +7552,7 @@ proxy-groups:
   - 🇸🇬 新加坡 20
   - 🇦🇺 澳大利亚 01
   - '#3'
-  - 🇯🇵 JP 日本
+  - 🇹🇷 TR 土耳其 🇳🇱 NL 荷兰
   - 美国 加州 16
   - 未知13
   - HTTPS 503
@@ -7566,7 +7567,7 @@ proxy-groups:
   - 🇸🇬 新加坡 21
   - 🇦🇺 澳大利亚 02
   - ⚜️Join tik7net vp
-  - 🇹🇷 TR 土耳其 🇳🇱 NL 荷兰
+  - '🇺🇸 US 美国 #5'
   - 美国 新泽西州 04
   - US3
   - HTTPS 518
@@ -7580,7 +7581,7 @@ proxy-groups:
   - 🇸🇬 新加坡 22
   - 🇦🇺 澳大利亚 03
   - HYSTERIA2 528
-  - '🇺🇸 US 美国 #5'
+  - 🇨🇳 CN 中国
   - 法国 法兰西岛 02
   - 未知14
   - HTTPS 532
@@ -7593,7 +7594,7 @@ proxy-groups:
   - 🇸🇬 新加坡 24
   - 🇨🇦 加拿大 01
   - HYSTERIA2 541
-  - 🇨🇳 CN 中国
+  - 🇭🇰 HK 中国香港
   - 美国 加州 17
   - 未知15
   - HTTPS 545
@@ -7606,7 +7607,7 @@ proxy-groups:
   - 🇸🇬 新加坡 25
   - 🇨🇦 加拿大 02
   - 🚹100
-  - 🇭🇰 HK 中国香港
+  - 🇲🇩 MD 摩尔多瓦
   - 美国 新泽西州 05
   - 未知16
   - HTTPS 558
@@ -7619,10 +7620,9 @@ proxy-groups:
   - 🇸🇬 新加坡 26
   - 🇨🇦 加拿大 03
   - 🩵 🩷
-  - 🇲🇩 MD 摩尔多瓦
   - 美国 哥伦比亚特区 01
   - 未知17
-  - HTTPS 571
+  - HTTPS 570
   - '🇹🇼 台湾 01 #2'
   - US HTTP 09
   - 美国 017
@@ -7633,7 +7633,7 @@ proxy-groups:
   - 🇩🇪 德国 01
   - 'vpnbaz #1'
   - 未知18
-  - HTTPS 582
+  - HTTPS 581
   - '🇹🇼 台湾 02 #2'
   - US HTTP 12
   - 美国 018
@@ -7644,7 +7644,7 @@ proxy-groups:
   - 🇫🇷 法国 01
   - ViP ⚡
   - 未知19
-  - HTTPS 593
+  - HTTPS 592
   - '🇹🇼 台湾 03 #2'
   - US HTTP 14
   - 其他 011
@@ -7652,6 +7652,7 @@ proxy-groups:
   - '🇳🇱 荷兰 NLD #2'
   - 🇨🇭CH瑞士丨yoyapai com
   - 🇸🇬 新加坡 29
+  - 🇫🇷 法国 02
   - 'US美国 米贝 #31'
   - 'US美国 米贝 #32'
   - 'US美国 米贝 #33'
