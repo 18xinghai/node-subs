@@ -77,6 +77,21 @@ from collections import Counter
 
 import yaml
 
+# PyYAML safe_dump writes numeric-looking strings like REALITY short-id
+# '050868' unquoted; Go YAML (mihomo) then reads an int and exits with
+# "invalid REALITY short ID" (2026-12-31). Quote such strings.
+import re as _re
+class _QuotedDumper(yaml.SafeDumper):
+    pass
+def _repr_str(dumper, data):
+    if _re.fullmatch(r'[+-]?(\d[\d_]*|0x[0-9a-fA-F_]+|0o[0-7_]+|\d+\.\d*([eE][+-]?\d+)?|\.\d+([eE][+-]?\d+)?|\d+[eE][+-]?\d+|\.inf|\.nan)', data, _re.I) \
+            or data.lower() in ('true','false','yes','no','on','off','null','~',''):
+        return dumper.represent_scalar('tag:yaml.org,2002:str', data, style="'")
+    return dumper.represent_scalar('tag:yaml.org,2002:str', data)
+_QuotedDumper.add_representer(str, _repr_str)
+def yaml_dump(obj):
+    return yaml.dump(obj, Dumper=_QuotedDumper, allow_unicode=True, sort_keys=False)
+
 BASE = pathlib.Path(__file__).parent
 UNTESTED_TYPES = {"anytls", "wireguard"}
 DROP_TYPES = {"http", "https"}
@@ -165,7 +180,7 @@ def delay_test(proxies):
            "proxies": proxies, "rules": ["MATCH,DIRECT"]}
     tmp = tempfile.mkdtemp(prefix="mihomo-test-")
     cfgp = pathlib.Path(tmp) / "config.yaml"
-    cfgp.write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False))
+    cfgp.write_text(yaml_dump(cfg))
     proc = subprocess.Popen([str(BASE / "mihomo"), "-d", tmp, "-f", str(cfgp)],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     base = f"http://127.0.0.1:{port}"
@@ -631,7 +646,7 @@ def main():
     ]
     clash.setdefault("rules", ["MATCH,节点选择"])
     (BASE / "clash.yaml").write_text(
-        yaml.safe_dump(clash, allow_unicode=True, sort_keys=False))
+        yaml_dump(clash))
 
     raw = base64.b64decode((BASE / "v2.txt").read_text()).decode(errors="ignore")
     keep_names = set(names)
