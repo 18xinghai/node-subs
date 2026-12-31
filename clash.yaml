@@ -4901,7 +4901,7 @@ proxies:
   servername: deltaforce.garena.com
   reality-opts:
     public-key: 9xyDKX6TeRNbxtKqeM6gAPt_If3foQWZMxRLw9w3D0E
-    short-id: 050868
+    short-id: '050868'
   client-fingerprint: chrome
   network: tcp
 - name: US HTTP 03
